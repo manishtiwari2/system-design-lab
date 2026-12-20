@@ -60,6 +60,23 @@ class LearnTest(unittest.TestCase):
         run.assert_not_called()
 
     @mock.patch.object(learn, "run")
+    def test_empty_lesson_id_is_unknown_and_runs_nothing(self, run: mock.Mock) -> None:
+        for argv in (["demo", ""], ["test", ""]):
+            with self.subTest(argv=argv):
+                with contextlib.redirect_stderr(io.StringIO()) as stderr:
+                    with self.assertRaises(SystemExit) as error:
+                        learn.main(argv)
+                self.assertEqual(error.exception.code, 2)
+                self.assertIn("Unknown lesson", stderr.getvalue())
+                run.assert_not_called()
+
+    @mock.patch.object(learn, "test", return_value=0)
+    def test_test_without_a_lesson_still_runs_everything(self, test: mock.Mock) -> None:
+        self.assertEqual(learn.main(["test"]), 0)
+        test.assert_called_once()
+        self.assertTrue(test.call_args.kwargs["include_repo"])
+
+    @mock.patch.object(learn, "run")
     def test_tests_propagate_failure_and_continue(self, run: mock.Mock) -> None:
         run.side_effect = [1, 0, 0]
         paths = list(learn.lessons().values())[:2]

@@ -68,7 +68,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "list":
         print("\n".join(available))
         return 0
-    if args.command in ("demo", "test") and args.lesson:
+    # "is not None", not truthiness: an empty lesson ID ("") is a mistake to report,
+    # not the same as leaving the lesson out.
+    if args.command in ("demo", "test") and args.lesson is not None:
         try:
             path = resolve_lesson(args.lesson, available)
         except ValueError as error:
