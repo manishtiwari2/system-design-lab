@@ -90,6 +90,19 @@ class QuizCliTest(unittest.TestCase):
                 self.assertNotEqual(ctx.exception.code, 0)
                 self.assertIn("--help", buf.getvalue())
 
+    def test_extra_argument_is_rejected_before_the_quiz_starts(self) -> None:
+        for args in (["03", "unexpected"], ["--help", "extra"]):
+            with self.subTest(args=args):
+                buf = io.StringIO()
+                with mock.patch.object(sys, "argv", ["quiz.py", *args]):
+                    with mock.patch.object(quiz, "run") as run:
+                        with contextlib.redirect_stdout(buf):
+                            with self.assertRaises(SystemExit) as ctx:
+                                quiz.main()
+                self.assertEqual(ctx.exception.code, 2)
+                run.assert_not_called()
+                self.assertIn("--help", buf.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
