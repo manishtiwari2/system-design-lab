@@ -90,6 +90,28 @@ class QuizCliTest(unittest.TestCase):
                 self.assertNotEqual(ctx.exception.code, 0)
                 self.assertIn("--help", buf.getvalue())
 
+    def test_empty_argument_is_a_usage_error_not_chapter_00(self) -> None:
+        for arg in ("", "  "):
+            with self.subTest(arg=arg):
+                buf = io.StringIO()
+                with mock.patch.object(sys, "argv", ["quiz.py", arg]):
+                    with mock.patch.object(quiz, "run") as run:
+                        with contextlib.redirect_stdout(buf):
+                            with self.assertRaises(SystemExit) as ctx:
+                                quiz.main()
+                self.assertEqual(ctx.exception.code, 2)
+                run.assert_not_called()
+                self.assertIn("--help", buf.getvalue())
+                self.assertNotIn("00", buf.getvalue())
+
+    def test_chapter_numbers_and_all_still_reach_the_quiz(self) -> None:
+        for arg, selection in (("3", "03"), ("03", "03"), ("all", "all")):
+            with self.subTest(arg=arg):
+                with mock.patch.object(sys, "argv", ["quiz.py", arg]):
+                    with mock.patch.object(quiz, "run") as run:
+                        quiz.main()
+                self.assertEqual(run.call_args.args[0], selection)
+
     def test_extra_argument_is_rejected_before_the_quiz_starts(self) -> None:
         for args in (["03", "unexpected"], ["--help", "extra"]):
             with self.subTest(args=args):

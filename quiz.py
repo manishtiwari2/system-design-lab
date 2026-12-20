@@ -64,6 +64,11 @@ def main() -> None:
     if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
         print(__doc__.strip())
         sys.exit(0)
+    # Check before zfill(2), which turns "" into "00" and blames a chapter nobody named.
+    if len(sys.argv) > 1 and not sys.argv[1].strip():
+        print("empty argument: give a chapter number such as 03, or 'all' "
+              "(run with --help for usage)")
+        sys.exit(2)
     selection = sys.argv[1].zfill(2) if len(sys.argv) > 1 and sys.argv[1] != "all" else (
         "all" if len(sys.argv) > 1 else "random")
     try:
