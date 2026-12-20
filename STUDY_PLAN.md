@@ -1,6 +1,6 @@
 # The 4-week study plan
 
-Study 24 core chapters in 4 weeks, followed by four additional chapters and the remaining mock interviews. Each week has six chapter days and one interview practice day. Before your first mock interview, review [Capacity Estimation](26-capacity-estimation/) and keep [NUMBERS.md](NUMBERS.md) available.
+Study 24 core chapters in 4 weeks. Some interviews use material from the four extra chapters. Preview the linked sections beforehand and finish those chapters at your own pace. Each week has six chapter days and one interview practice day. Before your first mock interview, review [Capacity Estimation](26-capacity-estimation/) and keep [NUMBERS.md](NUMBERS.md) available.
 
 **Track your progress.** Fork the repo, then tick the boxes in your fork as you go: open this file on GitHub, click the pencil, change `[ ]` to `[x]` and commit. Your fork becomes a record of what you've studied.
 
@@ -55,15 +55,18 @@ After each mock interview, complete the [self-review checklist](interviews/READM
 - [ ] **Day 25: [17 Merkle Trees](17-merkle-trees/).** How a few hash comparisons find the differences between two large datasets, and the shortcut that lets a forgery match.
 - [ ] **Day 26: [18 Raft Consensus](18-raft-consensus/).** Log replication, and the voting rule that keeps a committed write from being lost. (It builds on chapter 10.)
 - [ ] **Day 27: [24 Distributed Tracing](24-distributed-tracing/).** Spans, the critical path, `traceparent`, and head sampling against tail sampling.
-- [ ] **Day 28: two mock interviews,** [Design a payment system](interviews/05-payment-system.md) and [Design a key-value store](interviews/04-key-value-store.md). Afterwards, run [Design 03: payment system](designs/03-payment-system/) to watch the payment answer's idempotency keys, ledger and reconciliation hold up under lost replies and crashes, and [Design 05: key-value store](designs/05-kv-store/) to watch a Raft-backed store survive chaos while a checker verifies every answer it gave.
+- [ ] **Day 28: two mock interviews.** Read the suggested section before each interview, then give yourself 45 minutes to answer the prompt.
+  1. Review write skew in [28 Transactions and Isolation](28-transactions-and-isolation/README.md#how-it-works), then [design a payment system](interviews/05-payment-system.md).
+  2. Compare B-trees and LSM trees in [27 Database Indexes](27-database-indexes/README.md#how-it-works), then [design a key-value store](interviews/04-key-value-store.md).
+
+  **Optional follow-up.** Run [Design 03: payment system](designs/03-payment-system/) to see how idempotency keys, the ledger and reconciliation handle lost replies and crashes. Run [Design 05: key-value store](designs/05-kv-store/) to see how a checker verifies the Raft-backed store's answers during failures.
 
 ## After the 4 weeks
 
 - [ ] The other four mock interviews, now that you've run every chapter they use: [distributed cache](interviews/03-distributed-cache.md), [notification service](interviews/06-notification-service.md), [job scheduler](interviews/08-job-scheduler.md) and [coordination service](interviews/09-coordination-service.md).
 - [ ] [25 Authorization](25-authorization/): why a valid login isn't permission, and why random IDs hide data without protecting it.
 - [ ] [26 Capacity Estimation](26-capacity-estimation/): turning "100 million a month" into servers with Little's Law, and why latency bends near 100% busy. Every mock interview opens with an estimate, so read it before your next one.
-- [ ] [27 Database Indexes](27-database-indexes/): what an index costs to read and to keep, why random IDs hurt a B-tree, and how an LSM tree avoids it. It uses chapter 02's cache and chapter 08's Bloom filter.
-- [ ] [28 Transactions and Isolation](28-transactions-and-isolation/): why a transaction alone doesn't stop a double booking, and what each isolation level misses. Then reread the [payment system mock interview](interviews/05-payment-system.md), which uses it. New chapters are added to this list as they're published.
+- [ ] **Optional practice after Day 28.** Run the [Database Indexes demo](27-database-indexes/README.md#run-it) to compare page writes for random and increasing IDs. Then run the [Transactions and Isolation demo](28-transactions-and-isolation/README.md#run-it) to see which isolation levels prevent write skew.
 - [ ] The [news feed mock interview](interviews/11-news-feed.md), now that chapter 26 is done, then [Design 04: news feed](designs/04-news-feed/): "design Twitter's timeline" run three ways, push, pull and the hybrid, on the same traffic. Change one constant and watch the cost move between writes and reads.
 - [ ] Run the full quiz with `python quiz.py all`, or practice 10 random questions at a time with `python quiz.py`.
 - [ ] The second challenge in every chapter where you only did one.

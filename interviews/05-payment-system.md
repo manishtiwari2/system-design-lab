@@ -2,6 +2,8 @@
 
 > "Design the payment backend for an online store: customers pay for orders with a card."
 
+**Before you start the timer**, review [28 Transactions and Isolation](../28-transactions-and-isolation/README.md#how-it-works). How can two payments from different accounts each pass a balance check yet leave the combined balance negative?
+
 Want to see the core of this design run? [Design 03: payment system](../designs/03-payment-system/) sends 2,000 orders through lost replies and crashing workers, and shows why the idempotency key must reach the card provider, why a timeout is not a failure, and how reconciliation catches what slips through.
 
 ## 1. Clarify (5 min)

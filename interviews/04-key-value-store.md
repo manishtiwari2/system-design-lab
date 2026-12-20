@@ -2,6 +2,8 @@
 
 > "Design a distributed key-value store, like Dynamo or Cassandra."
 
+**Before you start the timer**, review [27 Database Indexes](../27-database-indexes/README.md#how-it-works). What changes for a B-tree and an LSM tree when keys arrive in random order?
+
 Want to see the strongly consistent version run? [Design 05: a key-value store you can't break](../designs/05-kv-store/) shards keys with a hash ring, replicates each shard with Raft, and runs it through 50 seeded runs of crashes and partitions. A linearizability checker then proves every answer could have come from one plain dict, and catches two classic bugs: stale reads from an old leader, and retried appends applied twice.
 
 ## 1. Clarify (5 min)
