@@ -55,6 +55,8 @@ Run these commands from the repository root using Python 3.11 or newer. No packa
 | `python learn.py check` | Run tests and validate documentation and generated recordings |
 | `python quiz.py 03` | Practice the chapter questions |
 
+Pass demo options after the chapter or design ID. For example, `python learn.py demo 13 --seed 7` runs the retry simulation with a different seed. Use `python learn.py demo 13 --help` to see the options that demo accepts.
+
 You can also run `python demo.py` and `python -m unittest` directly inside any chapter or design folder.
 
 ## The chapters

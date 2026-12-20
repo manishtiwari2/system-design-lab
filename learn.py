@@ -58,6 +58,7 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("list", help="List all chapters and end-to-end designs")
     demo = commands.add_parser("demo", help="Run a demo by ID or folder name")
     demo.add_argument("lesson", help="For example: 03, 03-consistent-hashing, designs/01")
+    demo.add_argument("demo_args", nargs=argparse.REMAINDER, help="Arguments for demo.py")
     tests = commands.add_parser("test", help="Run all unit tests or one lesson's tests")
     tests.add_argument("lesson", nargs="?", help="Optional chapter or design ID")
     commands.add_parser("check", help="Run all tests and documentation checks")
@@ -73,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as error:
             parser.error(str(error))
         if args.command == "demo":
-            return run(["demo.py"], path)
+            return run(["demo.py", *args.demo_args], path)
         return test([path], include_repo=False)
 
     failed = test(list(available.values()), include_repo=True) != 0

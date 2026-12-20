@@ -30,6 +30,27 @@ class LearnTest(unittest.TestCase):
         run.assert_called_once_with(["demo.py"], ROOT / "03-consistent-hashing")
 
     @mock.patch.object(learn, "run")
+    def test_demo_forwards_options_after_the_lesson(self, run: mock.Mock) -> None:
+        run.return_value = 0
+        self.assertEqual(learn.main(["demo", "13", "--seed", "7"]), 0)
+        run.assert_called_once_with(["demo.py", "--seed", "7"], ROOT / "13-idempotency-and-retries")
+
+    @mock.patch.object(learn, "run")
+    def test_design_demo_returns_the_child_exit_status(self, run: mock.Mock) -> None:
+        run.return_value = 7
+        self.assertEqual(learn.main(["demo", "designs/01", "--unknown"]), 7)
+        run.assert_called_once_with(["demo.py", "--unknown"], ROOT / "designs" / "01-url-shortener")
+
+    @mock.patch.object(learn, "run")
+    def test_other_commands_still_reject_demo_options(self, run: mock.Mock) -> None:
+        for command in ("list", "test", "check"):
+            with self.subTest(command=command), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as error:
+                    learn.main([command, "--seed", "7"])
+                self.assertEqual(error.exception.code, 2)
+        run.assert_not_called()
+
+    @mock.patch.object(learn, "run")
     def test_unknown_lesson_reports_usage_without_running_anything(self, run: mock.Mock) -> None:
         with contextlib.redirect_stderr(io.StringIO()) as stderr:
             with self.assertRaises(SystemExit) as error:
