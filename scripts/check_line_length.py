@@ -15,9 +15,11 @@ def long_lines(root: pathlib.Path, limit: int = LIMIT) -> list[str]:
     """Return 'path:line: N characters' for every .py line over the limit."""
     problems = []
     for path in sorted(root.rglob("*.py")):
-        # Skip hidden folders (.git, .venv) and caches: they are not the repo's code.
+        # Skip hidden folders (.git, .venv), virtualenv folders and caches: they are not the
+        # repo's code.
         relative = path.relative_to(root)
-        if any(part.startswith(".") or part == "__pycache__" for part in relative.parts):
+        if any(part.startswith(".") or part in ("venv", "__pycache__")
+               for part in relative.parts):
             continue
         lines = path.read_text(encoding="utf-8").splitlines()
         for number, line in enumerate(lines, start=1):

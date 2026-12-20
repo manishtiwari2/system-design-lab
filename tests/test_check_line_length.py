@@ -37,6 +37,13 @@ class LongLinesTest(unittest.TestCase):
         self.write(".venv/lib.py", "z" * 150 + "\n")
         self.assertEqual(check_line_length.long_lines(self.root), [])
 
+    def test_virtualenv_folders_are_skipped_but_project_files_still_count(self) -> None:
+        for folder in ("venv", ".venv", "chapter/venv"):
+            self.write(f"{folder}/lib.py", "z" * 150 + "\n")
+        self.write("chapter/real.py", "x" * 101 + "\n")
+        self.assertEqual(check_line_length.long_lines(self.root),
+                         ["chapter/real.py:1: 101 characters"])
+
     def test_the_repo_itself_passes(self) -> None:
         self.assertEqual(check_line_length.long_lines(ROOT), [])
 
