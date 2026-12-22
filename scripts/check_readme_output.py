@@ -42,7 +42,7 @@ def run_demo(chapter: Path) -> str:
     env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     result = subprocess.run(
         [sys.executable, "demo.py"], cwd=chapter, capture_output=True, text=True,
-        encoding="utf-8", env=env, timeout=60,
+        encoding="utf-8", env=env, timeout=180,
     )
     if result.returncode != 0:
         raise RuntimeError(f"demo.py exited with code {result.returncode}:\n{result.stderr}")

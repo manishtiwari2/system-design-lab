@@ -1,4 +1,4 @@
-# Every push and pull request: all checks on Linux and Windows, Python 3.11 to 3.13.
+# Every push and pull request: all checks on Linux and Windows, Python 3.11 to 3.14.
 # macOS runs once a day in macos.yml instead: GitHub's hosted Macs are often short of
 # capacity, and a Mac job that never gets a machine is cancelled and turns this badge red.
 name: CI
@@ -15,3 +15,17 @@ jobs:
     uses: ./.github/workflows/checks.yml
     with:
       os: '["ubuntu-latest", "windows-latest"]'
+
+  # Kept separate so the tests above still prove that nothing needs "pip install".
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install ruff==0.16.1
+      - name: Lint (syntax errors, unused or undefined names)
+        run: ruff check --isolated --select E4,E7,E9,F .
+      - name: Every Python file compiles
+        run: python -m compileall -q .

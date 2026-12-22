@@ -3,6 +3,24 @@
 Thank you for helping make system design practical and runnable. Manish Tiwari maintains this edition. Every chapter follows a consistent format so readers know what to expect.
 Please read the short [code of conduct](CODE_OF_CONDUCT.md) too.
 
+## Your first pull request
+
+You need Git and Python 3.11 or newer. There is nothing else to install.
+
+1. Pick a [good first issue](https://github.com/manishtiwari2/system-design-lab/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Comment that you are working on it, and ask about anything unclear before you start.
+2. Fork the repository on GitHub, then clone your fork and create a branch:
+
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/system-design-lab.git
+   cd system-design-lab
+   git switch -c fix/short-description
+   ```
+
+3. Make your change and run `python learn.py check`.
+4. Commit, push your branch and open a pull request. Put `Closes #<number>` in the description so the issue closes on merge.
+
+CI also runs a basic lint and compile check. It needs nothing from you unless it fails. To run the lint locally (optional): `pip install ruff==0.16.1`, then `ruff check --isolated --select E4,E7,E9,F .`
+
 ## Core rules
 
 1. **Python 3.11+ standard library only.** No `pip install`, no third-party packages. `python demo.py` and `python -m unittest` must work out of the box.

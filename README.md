@@ -1,10 +1,52 @@
 # System Design Lab
 
+**Run 28 system design concepts in plain Python and watch each one work, with nothing to install.**
+
+[![CI](https://github.com/manishtiwari2/system-design-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/manishtiwari2/system-design-lab/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+
+<!-- Top demo: this is an animated recording of a real run, made by scripts/make_terminal_svg.py.
+     To show your own GIF instead, save it as assets/demo.gif (about 800px wide, under 5 MB)
+     and change the path below. -->
+![Animated recording of chapter 03's demo](assets/demos/03-consistent-hashing.svg)
+
+## Try it in one command
+
+You need [Git](https://git-scm.com/downloads) and [Python 3.11 or newer](https://www.python.org/downloads/). No packages, no `.env` file, no database.
+
+```bash
+git clone https://github.com/manishtiwari2/system-design-lab.git; cd system-design-lab; python learn.py demo 03
+```
+
+It ends like this: adding a server moves 80% of keys with `hash % N` and 17% with a hash ring.
+
+No Python on this machine? Open the repo in your browser instead, with Python ready (needs a GitHub account), and run `python learn.py demo 03` in its terminal:
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/manishtiwari2/system-design-lab)
+
+## Quickstart
+
+Run these from the `system-design-lab` folder:
+
+```bash
+python learn.py list        # see all chapters and designs
+python learn.py demo 13     # retries that charge a customer twice, and the fix
+python learn.py test 03     # run one chapter's tests
+python quiz.py 03           # quiz yourself on that chapter
+```
+
+Then read the chapter's README, for example [03 Consistent Hashing](03-consistent-hashing/).
+
+[First-hour guide](START_HERE.md) · [4-week study plan](STUDY_PLAN.md) · [Mock interviews](interviews/) · [End-to-end designs](designs/) · [Cheat sheet](CHEATSHEET.md) · [Troubleshooting](#troubleshooting)
+
+**Have an hour?** [START_HERE.md](START_HERE.md) is a guided first hour: four demos, and a question to answer before each one, so you find out what you actually expected.
+
+## Why this repo
+
 ![System Design Lab, maintained by Manish Tiwari](assets/banner.svg)
 
 **Maintained by [Manish Tiwari](https://github.com/manishtiwari2)**
-
-[![CI](https://github.com/manishtiwari2/system-design-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/manishtiwari2/system-design-lab/actions/workflows/ci.yml)
 
 **Most system design resources tell you how things work. This one lets you run them.**
 
@@ -17,29 +59,6 @@
 - **Tested.** 600+ unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
 > Preparing for an interview, now or one day? Star the repo so it's one click away the week before yours. It also helps the next person preparing find it.
-
-## Start in 30 seconds
-
-[First-hour guide](START_HERE.md) · [4-week study plan](STUDY_PLAN.md) · [Mock interviews](interviews/) · [End-to-end designs](designs/) · [Cheat sheet](CHEATSHEET.md)
-
-```bash
-git clone https://github.com/manishtiwari2/system-design-lab.git
-cd system-design-lab
-python learn.py demo 03     # watch consistent hashing in action
-python learn.py test 03     # run the chapter tests
-```
-
-![Animated recording of chapter 03's demo](assets/demos/03-consistent-hashing.svg)
-
-That's chapter 03's real output: adding a server moves 80% of keys with `hash % N` and 17% with a hash ring. Then read that chapter's README.
-
-No Python on this machine? Open the repo in your browser instead, with Python ready (needs a GitHub account):
-
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/manishtiwari2/system-design-lab)
-
-Then run `python learn.py demo 03` in its terminal.
-
-**Have an hour?** [START_HERE.md](START_HERE.md) is a guided first hour: four demos, and a question to answer before each one, so you find out what you actually expected.
 
 ## Project commands
 
@@ -194,9 +213,31 @@ Shorter routes:
 
 The best way to learn any chapter: change one constant in `demo.py`, predict the new output, then run it.
 
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `python: command not found` (macOS, Linux) | Use `python3` in place of `python`. |
+| Windows says Python was not found, or opens the Microsoft Store | Use `py` in place of `python`, or install Python from [python.org](https://www.python.org/downloads/). |
+| Errors from an old Python | Check `python --version`. You need 3.11 or newer. |
+| `can't open file ... learn.py` | Run `cd system-design-lab` first. |
+| `The token '&&' is not a valid statement separator` (Windows PowerShell) | Put `;` between commands, or run them one at a time. |
+| `python challenges.py` shows `FAILED` | This is expected. The tests pass after you build the challenge. |
+
+Still stuck? [Open an issue](https://github.com/manishtiwari2/system-design-lab/issues/new/choose) with the command, the full output and your Python version.
+
 ## Contributing
 
 Corrections, new chapters and translations are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: every chapter follows the same structure, and CI checks that README output matches a real run.
+
+New here? Pick a [good first issue](https://github.com/manishtiwari2/system-design-lab/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or browse [all open issues](https://github.com/manishtiwari2/system-design-lab/issues):
+
+1. Comment on the issue to say you are working on it, and ask about anything unclear.
+2. Fork the repo and create a branch from `main`.
+3. Make the change and run `python learn.py check`.
+4. Open a pull request with `Closes #<number>` in the description.
+
+The full steps are in [your first pull request](CONTRIBUTING.md#your-first-pull-request).
 
 Questions, ideas or something you built on a chapter? Contact [Manish Tiwari](https://github.com/manishtiwari2) through his GitHub profile. Contributions can be submitted as pull requests to [this repository](https://github.com/manishtiwari2/system-design-lab).
 
