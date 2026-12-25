@@ -1,6 +1,6 @@
 # System Design Lab
 
-**Run 28 system design concepts in plain Python and watch each one work, with nothing to install.**
+**Run 29 system design concepts in plain Python and watch each one work, with nothing to install.**
 
 [![CI](https://github.com/manishtiwari2/system-design-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/manishtiwari2/system-design-lab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -50,11 +50,11 @@ Then read the chapter's README, for example [03 Consistent Hashing](03-consisten
 
 **Most system design resources tell you how things work. This one lets you run them.**
 
-28 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
+29 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
 
 - **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
-- **Built for interviews.** 224 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 112-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
+- **Built for interviews.** 232 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 116-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
 - **Tested.** 600+ unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
@@ -87,6 +87,7 @@ You can also run `python demo.py` and `python -m unittest` directly inside any c
 | 01 | [Rate Limiter](01-rate-limiter/) | Both algorithms cut a 30-request burst to 10, then disagree: the token bucket allows 9 more in the next half second, the sliding window allows 0 |
 | 04 | [Load Balancer](04-load-balancer/) | Least connections cuts average request time from 4.67 to 2.80 ticks around one slow server; health checks let 2 requests hit a dead one first |
 | 07 | [Circuit Breaker](07-circuit-breaker/) | Turns 73 two-second timeouts into instant failures, saving 146 s of waiting, yet trips 2.4 s *after* the outage, for a reason you need to know |
+| 30 | [Backpressure & Load Shedding](30-backpressure-load-shedding/) | A 20-second burst makes 6,195 of 9,426 answers too late when the queue has no limit; refusing 914 requests early leaves 0 late, and holding callers refuses none but blocks one for 9.1 s |
 | 13 | [Idempotency Keys & Retries](13-idempotency-and-retries/) | Lost replies charge 181 customers twice without idempotency keys and none with them; jitter cuts a 1,000-request retry spike to 165 |
 | 24 | [Distributed Tracing](24-distributed-tracing/) | Halving a service off the critical path saves 0 ms, on it 29 ms; one service dropping `traceparent` splits a trace in two; head sampling keeps 4 of 34 failures, tail sampling all 34 |
 
@@ -180,11 +181,11 @@ python quiz.py --count 5    # 5 random questions instead (1 up to the whole quiz
 python quiz.py 03           # every question for one chapter
 ```
 
-A 112-question multiple-choice quiz (4 per chapter, separate from the 224 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
+A 116-question multiple-choice quiz (4 per chapter, separate from the 232 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
 
 ## Night-before cheat sheet
 
-[CHEATSHEET.md](CHEATSHEET.md) puts all 28 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
+[CHEATSHEET.md](CHEATSHEET.md) puts all 29 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
 
 [NUMBERS.md](NUMBERS.md) is the page of figures for estimates: latencies, powers of two, requests per day to per second, and the downtime each nine allows. A test recalculates every computed figure on it.
 
@@ -203,7 +204,7 @@ A 112-question multiple-choice quiz (4 per chapter, separate from the 224 interv
 
 ## How to study
 
-**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 224 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
+**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 232 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
 
 Shorter routes:
 

@@ -1,6 +1,6 @@
 # The 4-week study plan
 
-Study 24 core chapters in 4 weeks. Some interviews use material from the four extra chapters. Preview the linked sections beforehand and finish those chapters at your own pace. Each week has six chapter days and one interview practice day. Before your first mock interview, review [Capacity Estimation](26-capacity-estimation/) and keep [NUMBERS.md](NUMBERS.md) available.
+Study 24 core chapters in 4 weeks. Some interviews use material from the extra chapters. Preview the linked sections beforehand and finish those chapters at your own pace. Each week has six chapter days and one interview practice day. Before your first mock interview, review [Capacity Estimation](26-capacity-estimation/) and keep [NUMBERS.md](NUMBERS.md) available.
 
 **Track your progress.** Fork the repo, then tick the boxes in your fork as you go: open this file on GitHub, click the pencil, change `[ ]` to `[x]` and commit. Your fork becomes a record of what you've studied.
 
@@ -67,7 +67,8 @@ After each mock interview, complete the [self-review checklist](interviews/READM
 - [ ] [25 Authorization](25-authorization/): why a valid login isn't permission, and why random IDs hide data without protecting it.
 - [ ] [26 Capacity Estimation](26-capacity-estimation/): turning "100 million a month" into servers with Little's Law, and why latency bends near 100% busy. Every mock interview opens with an estimate, so read it before your next one.
 - [ ] [27 Database Indexes](27-database-indexes/): what an index saves on reads and costs on writes, and why column order decides which queries it can help.
-- [ ] [28 Transactions and Isolation](28-transactions-and-isolation/): why a transaction alone doesn't stop a double booking, and which bugs each isolation level rules out. New chapters are added to this list as they're published.
+- [ ] [28 Transactions and Isolation](28-transactions-and-isolation/): why a transaction alone doesn't stop a double booking, and which bugs each isolation level rules out.
+- [ ] [30 Backpressure and Load Shedding](30-backpressure-load-shedding/): what to do when requests arrive faster than you can finish them, and why a queue with no limit makes a short burst last a minute. New chapters are added to this list as they're published.
 - [ ] **Optional practice after Day 28.** Run the [Database Indexes demo](27-database-indexes/README.md#run-it) to compare page writes for random and increasing IDs. Then run the [Transactions and Isolation demo](28-transactions-and-isolation/README.md#run-it) to see which isolation levels prevent write skew.
 - [ ] The [news feed mock interview](interviews/11-news-feed.md), now that chapter 26 is done, then [Design 04: news feed](designs/04-news-feed/): "design Twitter's timeline" run three ways, push, pull and the hybrid, on the same traffic. Change one constant and watch the cost move between writes and reads.
 - [ ] Run the full quiz with `python quiz.py all`, or practice 10 random questions at a time with `python quiz.py`.
@@ -78,13 +79,13 @@ Short on time? The README's [How to study](README.md#how-to-study) section has a
 
 ## Flashcards
 
-[`flashcards/system-design-lab.tsv`](flashcards/system-design-lab.tsv) holds all 224 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the follow-up you'll likely get next.
+[`flashcards/system-design-lab.tsv`](flashcards/system-design-lab.tsv) holds all 232 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the follow-up you'll likely get next.
 
 To import it:
 
 1. Download the file: open it on GitHub, then click the download button (Download raw file).
 2. In Anki (version 2.1.54 or later), choose **File**, then **Import**, and pick the file. The file tells Anki its layout, so the deck ("System Design Lab"), the columns and the tags are filled in for you. Click **Import**.
 
-Every card is tagged with its chapter (`ch01` to `ch28`). To study only this week's chapters, use Anki's **Custom Study** with those tags, or make a filtered deck from a search such as `tag:ch03 or tag:ch12`.
+Every card is tagged with its chapter (`ch01` to `ch30`). To study only this week's chapters, use Anki's **Custom Study** with those tags, or make a filtered deck from a search such as `tag:ch03 or tag:ch12`.
 
 The deck is generated from the chapter READMEs by `python scripts/make_flashcards.py`, and a test fails if they ever drift apart, so the cards always match the chapters.
