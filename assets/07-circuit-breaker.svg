@@ -5,36 +5,36 @@
 <text x="40" y="44" font-size="20" font-weight="700" fill="#ECE8E1">Three states, and what they did in the demo</text>
 <rect x="70" y="100" width="160" height="60" rx="30" fill="#12151A" stroke="#3DD6B5" stroke-width="2.5"/>
 <text x="150" y="128" font-size="17" font-weight="700" fill="#3DD6B5" text-anchor="middle">CLOSED</text>
-<text x="150" y="147" font-size="13" fill="#8B919B" text-anchor="middle">calls go through</text>
+<text x="150" y="147" font-size="14" fill="#8B919B" text-anchor="middle">calls go through</text>
 <rect x="370" y="100" width="160" height="60" rx="30" fill="#12151A" stroke="#FF5A4E" stroke-width="2.5"/>
 <text x="450" y="128" font-size="17" font-weight="700" fill="#FF5A4E" text-anchor="middle">OPEN</text>
-<text x="450" y="147" font-size="13" fill="#8B919B" text-anchor="middle">fail fast, 0 s</text>
+<text x="450" y="147" font-size="14" fill="#8B919B" text-anchor="middle">fail fast, 0 s</text>
 <rect x="670" y="100" width="160" height="60" rx="30" fill="#12151A" stroke="#FFB224" stroke-width="2.5"/>
 <text x="750" y="128" font-size="17" font-weight="700" fill="#FFB224" text-anchor="middle">HALF-OPEN</text>
-<text x="750" y="147" font-size="13" fill="#8B919B" text-anchor="middle">2 trial calls</text>
+<text x="750" y="147" font-size="14" fill="#8B919B" text-anchor="middle">2 trial calls</text>
 <path d="M232,122 L366,122" fill="none" stroke="#FF5A4E" stroke-width="2.2" marker-end="url(#cm)"/>
-<text x="300" y="110" font-size="13" fill="#FF5A4E" text-anchor="middle">failure rate &gt;= 50%</text>
+<text x="300" y="110" font-size="14" fill="#FF5A4E" text-anchor="middle">failure rate &gt;= 50%</text>
 <path d="M532,122 L666,122" fill="none" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
-<text x="600" y="110" font-size="13" fill="#FFB224" text-anchor="middle">pause over</text>
+<text x="600" y="110" font-size="14" fill="#FFB224" text-anchor="middle">pause over</text>
 <path d="M668,142 L534,142" fill="none" stroke="#FF5A4E" stroke-width="2.2" marker-end="url(#cm)"/>
-<text x="600" y="160" font-size="13" fill="#FF5A4E" text-anchor="middle">a trial fails</text>
+<text x="600" y="160" font-size="14" fill="#FF5A4E" text-anchor="middle">a trial fails</text>
 <path d="M750,162 C750,215 150,215 150,166" fill="none" stroke="#3DD6B5" stroke-width="2.2" marker-end="url(#tm)"/>
-<text x="450" y="226" font-size="13" fill="#3DD6B5" text-anchor="middle">both trials succeed: count failures from scratch</text>
+<text x="450" y="226" font-size="14" fill="#3DD6B5" text-anchor="middle">both trials succeed: count failures from scratch</text>
 <text x="40" y="254" font-size="15" font-weight="700" fill="#ECE8E1">Breaker state over time (demo run)</text>
 <rect x="200.0" y="322" width="260.0" height="8" fill="#FF5A4E" opacity="0.6"/>
-<text x="330.0" y="346" font-size="13" fill="#FF5A4E" text-anchor="middle">dependency down</text>
+<text x="330.0" y="346" font-size="14" fill="#FF5A4E" text-anchor="middle">dependency down</text>
 <rect x="70.0" y="288" width="192.4" height="24" fill="#3DD6B5" opacity="0.75"/>
 <rect x="262.4" y="288" width="78.0" height="24" fill="#FF5A4E" opacity="0.75"/>
 <rect x="340.4" y="288" width="52.0" height="24" fill="#FFB224" opacity="0.75"/>
 <rect x="392.4" y="288" width="78.0" height="24" fill="#FF5A4E" opacity="0.75"/>
 <rect x="470.4" y="288" width="3.9" height="24" fill="#FFB224" opacity="0.75"/>
 <rect x="474.3" y="288" width="375.7" height="24" fill="#3DD6B5" opacity="0.75"/>
-<text x="70.0" y="366" font-size="13" fill="#8B919B" text-anchor="middle">0 s</text>
-<text x="200.0" y="366" font-size="13" fill="#8B919B" text-anchor="middle">5 s</text>
-<text x="330.0" y="366" font-size="13" fill="#8B919B" text-anchor="middle">10 s</text>
-<text x="460.0" y="366" font-size="13" fill="#8B919B" text-anchor="middle">15 s</text>
-<text x="590.0" y="366" font-size="13" fill="#8B919B" text-anchor="middle">20 s</text>
-<text x="720.0" y="366" font-size="13" fill="#8B919B" text-anchor="middle">25 s</text>
-<text x="850.0" y="366" font-size="13" fill="#8B919B" text-anchor="middle">30 s</text>
-<text x="262.4" y="280" font-size="13" fill="#ECE8E1" text-anchor="middle">trips 2.4 s late</text>
+<text x="70.0" y="366" font-size="14" fill="#8B919B" text-anchor="middle">0 s</text>
+<text x="200.0" y="366" font-size="14" fill="#8B919B" text-anchor="middle">5 s</text>
+<text x="330.0" y="366" font-size="14" fill="#8B919B" text-anchor="middle">10 s</text>
+<text x="460.0" y="366" font-size="14" fill="#8B919B" text-anchor="middle">15 s</text>
+<text x="590.0" y="366" font-size="14" fill="#8B919B" text-anchor="middle">20 s</text>
+<text x="720.0" y="366" font-size="14" fill="#8B919B" text-anchor="middle">25 s</text>
+<text x="850.0" y="366" font-size="14" fill="#8B919B" text-anchor="middle">30 s</text>
+<text x="262.4" y="280" font-size="14" fill="#ECE8E1" text-anchor="middle">trips 2.4 s late</text>
 </g></svg>
