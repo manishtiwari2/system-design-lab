@@ -1,6 +1,6 @@
 # System Design Lab
 
-**Run 29 system design concepts in plain Python and watch each one work, with nothing to install.**
+**Run 30 system design concepts in plain Python and watch each one work, with nothing to install.**
 
 [![CI](https://github.com/manishtiwari2/system-design-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/manishtiwari2/system-design-lab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -50,11 +50,11 @@ Then read the chapter's README, for example [03 Consistent Hashing](03-consisten
 
 **Most system design resources tell you how things work. This one lets you run them.**
 
-29 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
+30 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
 
 - **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
-- **Built for interviews.** 232 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 116-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
+- **Built for interviews.** 240 interview questions (8 per chapter), each with an answer hint and the follow-up you'll likely get next, plus 11 full mock interviews, a 120-question terminal quiz, a [4-week study plan](STUDY_PLAN.md) and the questions as [Anki flashcards](STUDY_PLAN.md#flashcards).
 - **Sourced.** Every claim about Redis, Stripe, Cassandra, AWS, Raft and the rest links to a primary source: official docs, the original paper, or the engineering blog.
 - **Tested.** 600+ unit tests, including property tests ("a hash ring only moves keys to the new node") and chaos tests ("no two Raft nodes ever apply different commands").
 
@@ -101,6 +101,7 @@ You can also run `python demo.py` and `python -m unittest` directly inside any c
 | 20 | [Caching Strategies](20-caching-strategies/) | Cache-aside hit 65.8% against write-through's 95.0%; a hot key's stampede of about 41 database loads drops to 1 with single-flight or XFetch |
 | 21 | [CDN & Edge Caching](21-cdn-edge-caching/) | Origin requests fell from 50,000 to 10,565 and latency from 170 to 52 ms; ETags cut origin bytes from 528 to 161 MB; a raw cache key cut hits from 79% to 34% |
 | 08 | [Bloom Filter](08-bloom-filter/) | 23.4 KB answers "definitely not here" for 99% of missing keys with zero false negatives; overfilled 5x, it's wrong 83% of the time |
+| 29 | [Count-Min Sketch](29-count-min-sketch/) | 10,000 fixed counters tracked 100,000 events over 13,223 distinct items, never undercounted any, and put the top item at 9,593 vs exact 9,586 |
 | 27 | [Database Indexes](27-database-indexes/) | A B-tree finds one row in 4 disk pages instead of 1,000; random IDs make it write 34,106 pages where increasing IDs write 1,019, and an LSM tree writes 1,460 for both |
 | 12 | [Database Sharding](12-database-sharding/) | Range sharding on increasing IDs sends 100% of new writes to one shard; hashing fixes that but makes every range query ask all shards |
 | 16 | [Geohashing](16-geohashing/) | Two points 69 m apart share no prefix; searching 9 cells checks 454 shops instead of 50,000, while skipping the neighbours misses 52% |
@@ -181,11 +182,11 @@ python quiz.py --count 5    # 5 random questions instead (1 up to the whole quiz
 python quiz.py 03           # every question for one chapter
 ```
 
-A 116-question multiple-choice quiz (4 per chapter, separate from the 232 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
+A 120-question multiple-choice quiz (4 per chapter, separate from the 240 interview questions), each with an explanation and the chapter to reread if you miss it. Every chapter also has two hands-on challenges: build the feature, then run `python challenges.py` to check it.
 
 ## Night-before cheat sheet
 
-[CHEATSHEET.md](CHEATSHEET.md) puts all 29 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
+[CHEATSHEET.md](CHEATSHEET.md) puts all 30 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
 
 [NUMBERS.md](NUMBERS.md) is the page of figures for estimates: latencies, powers of two, requests per day to per second, and the downtime each nine allows. A test recalculates every computed figure on it.
 
@@ -204,7 +205,7 @@ A 116-question multiple-choice quiz (4 per chapter, separate from the 232 interv
 
 ## How to study
 
-**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 232 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
+**Have a month? Follow the [4-week study plan](STUDY_PLAN.md):** one chapter a day, a mock interview every week, checkboxes to tick in your fork, and all 240 interview questions as an [Anki flashcard deck](STUDY_PLAN.md#flashcards).
 
 Shorter routes:
 
