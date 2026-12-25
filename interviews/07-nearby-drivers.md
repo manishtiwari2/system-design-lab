@@ -2,6 +2,8 @@
 
 > "Design the part of a ride-hailing app that shows riders the available drivers near them."
 
+Want to see the core of this design run? [Design 07: nearby drivers](../designs/07-nearby-drivers/) searches 9 cells instead of every driver and gets the same answer, and shows why a rider near a shard border needs two shards and why the last ping to arrive isn't always the newest.
+
 ## 1. Clarify (5 min)
 
 - **What's "nearby"?** *Drivers within about 2 km, nearest first, up to 20 results.*
