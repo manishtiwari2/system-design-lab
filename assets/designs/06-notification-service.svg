@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="The notification service. A producer sends a notification with an idempotency key to the notifications API, which drops retries it has already seen (chapter 13) and puts the notification ID on a queue (chapter 06). Workers take IDs from the queue and call the provider for the notification's channel through that provider's circuit breaker (chapter 07). A call that times out waits on a retry list with backoff and jitter (chapter 13), then goes back on the queue; after six failures it goes to the dead letters, where a person looks at it. When a provider is down its breaker opens, so workers fail fast and park its jobs instead of waiting, and the other channel keeps flowing. The notification ID is passed to the provider as its idempotency key on every attempt.">
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFB224"/></marker>
+<marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8B919B"/></marker>
+<marker id="tm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3DD6B5"/></marker>
+<marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF5A4E"/></marker></defs>
+<rect width="900" height="440" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" font-weight="700" fill="#ECE8E1">Design a notification service: a dead provider must not slow the rest</text>
+
+<rect x="40" y="76" width="130" height="50" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="105" y="98" font-size="15" fill="#ECE8E1" text-anchor="middle">producer</text>
+<text x="105" y="116" font-size="14" fill="#8B919B" text-anchor="middle">retries: same key</text>
+<line x1="172" y1="101" x2="238" y2="101" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="205" y="92" font-size="14" fill="#8B919B" text-anchor="middle">notify</text>
+
+<rect x="240" y="76" width="200" height="50" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="340" y="98" font-size="15" fill="#ECE8E1" text-anchor="middle">notifications API</text>
+<text x="340" y="116" font-size="14" fill="#8B919B" text-anchor="middle">drops retries, ch 13</text>
+<line x1="442" y1="101" x2="518" y2="101" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="480" y="92" font-size="14" fill="#8B919B" text-anchor="middle">ID</text>
+
+<rect x="520" y="76" width="180" height="50" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="610" y="98" font-size="15" fill="#ECE8E1" text-anchor="middle">queue</text>
+<text x="610" y="116" font-size="14" fill="#8B919B" text-anchor="middle">at least once, ch 06</text>
+<line x1="640" y1="128" x2="640" y2="164" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="650" y="151" font-size="14" fill="#8B919B">take</text>
+
+<rect x="520" y="166" width="180" height="50" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="610" y="188" font-size="15" fill="#ECE8E1" text-anchor="middle">workers</text>
+<text x="610" y="206" font-size="14" fill="#8B919B" text-anchor="middle">shared by every channel</text>
+
+<rect x="240" y="166" width="200" height="50" rx="8" fill="#12151A" stroke="#8B919B" stroke-width="2"/>
+<text x="340" y="188" font-size="15" fill="#ECE8E1" text-anchor="middle">retry list</text>
+<text x="340" y="206" font-size="14" fill="#8B919B" text-anchor="middle">backoff and jitter, ch 13</text>
+<line x1="518" y1="196" x2="442" y2="196" stroke="#FF5A4E" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#cm)"/>
+<text x="480" y="188" font-size="14" fill="#FF5A4E" text-anchor="middle">timeout</text>
+<path d="M400,164 L400,146 L580,146 L580,130" fill="none" stroke="#8B919B" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#mm)"/>
+<text x="490" y="140" font-size="14" fill="#8B919B" text-anchor="middle">when due</text>
+
+<rect x="740" y="166" width="120" height="50" rx="8" fill="#12151A" stroke="#FF5A4E" stroke-width="2"/>
+<text x="800" y="188" font-size="15" fill="#ECE8E1" text-anchor="middle">dead letters</text>
+<text x="800" y="206" font-size="14" fill="#8B919B" text-anchor="middle">a person looks</text>
+<line x1="702" y1="191" x2="738" y2="191" stroke="#FF5A4E" stroke-width="2.2" marker-end="url(#cm)"/>
+<text x="800" y="236" font-size="14" fill="#8B919B" text-anchor="middle">after 6 failures</text>
+
+<line x1="610" y1="218" x2="610" y2="260" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<rect x="430" y="262" width="360" height="46" rx="8" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="610" y="283" font-size="15" fill="#ECE8E1" text-anchor="middle">circuit breaker per provider, ch 07</text>
+<text x="610" y="300" font-size="14" fill="#3DD6B5" text-anchor="middle">open: fail fast, park the job, don't wait</text>
+
+<line x1="515" y1="310" x2="515" y2="344" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<line x1="705" y1="310" x2="705" y2="344" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<rect x="430" y="346" width="170" height="50" rx="8" fill="#12151A" stroke="#FF5A4E" stroke-width="2"/>
+<text x="515" y="368" font-size="15" fill="#ECE8E1" text-anchor="middle">SMS provider</text>
+<text x="515" y="386" font-size="14" fill="#FF5A4E" text-anchor="middle">down: calls time out</text>
+<rect x="620" y="346" width="170" height="50" rx="8" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="705" y="368" font-size="15" fill="#ECE8E1" text-anchor="middle">email provider</text>
+<text x="705" y="386" font-size="14" fill="#3DD6B5" text-anchor="middle">healthy</text>
+<text x="410" y="376" font-size="14" fill="#FFB224" text-anchor="end">Idempotency-Key: the notification ID, every attempt</text>
+
+<text x="40" y="424" font-size="14" fill="#8B919B">Any reply can be lost and any worker can die; the same key makes every retry the same message.</text>
+</g>
+</svg>

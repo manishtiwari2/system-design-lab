@@ -153,6 +153,7 @@ Combine the chapter implementations into complete services and observe their beh
 | [Payment system](designs/03-payment-system/) | `python learn.py demo designs/03` | End-to-end idempotency eliminates duplicate charges across 2,000 orders |
 | [News feed](designs/04-news-feed/) | `python learn.py demo designs/04` | Hybrid fan-out uses 10% of push writes and 49% of pull reads |
 | [Key-value store](designs/05-kv-store/) | `python learn.py demo designs/05` | A Raft-backed store passes all 50 seeded linearizability checks during faults |
+| [Notification service](designs/06-notification-service/) | `python learn.py demo designs/06` | A circuit breaker keeps a dead SMS provider from slowing email, and one idempotency key stops duplicate messages |
 
 ### Mock interview topics
 

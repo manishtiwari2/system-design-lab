@@ -2,6 +2,8 @@
 
 > "Design a service that sends email, SMS and push notifications for all our products."
 
+Want to see the core of this design run? [Design 06: notification service](../designs/06-notification-service/) takes down the SMS provider for 20 seconds and shows why email still goes out behind a circuit breaker, why retries must wait, and why the notification ID must reach the provider as its idempotency key.
+
 ## 1. Clarify (5 min)
 
 - **Channels?** *Email, SMS, mobile push, each through an external provider.*
