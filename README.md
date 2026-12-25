@@ -234,8 +234,9 @@ Still stuck? [Open an issue](https://github.com/manishtiwari2/system-design-lab/
 This project is part of [Winter of Code Social 2026](https://woc.codesocial.tech). Beginners are welcome.
 
 1. Register on the [WOCS site](https://woc.codesocial.tech), so merged pull requests earn points.
-2. Pick an [open `wocs` issue](https://github.com/manishtiwari2/system-design-lab/issues?q=is%3Aissue+is%3Aopen+label%3Awocs) and comment on it to claim it.
-3. Follow [how WOCS contributions work](CONTRIBUTING.md#winter-of-code-social-2026).
+2. Star this repository. You must do this before you contribute.
+3. Pick an [open `wocs` issue](https://github.com/manishtiwari2/system-design-lab/issues?q=is%3Aissue+is%3Aopen+label%3Awocs) and comment on it to claim it.
+4. Follow [how WOCS contributions work](CONTRIBUTING.md#winter-of-code-social-2026).
 
 Questions? Ask on the issue or in the [Code Social Discord](https://discord.gg/MSTNyRSPYW).
 

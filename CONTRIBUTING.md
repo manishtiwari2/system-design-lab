@@ -7,7 +7,7 @@ Please read the short [code of conduct](CODE_OF_CONDUCT.md) too.
 
 You need Git and Python 3.11 or newer. There is nothing else to install.
 
-1. Pick a [good first issue](https://github.com/manishtiwari2/system-design-lab/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Comment that you want to work on it, wait until it is assigned to you, and ask about anything unclear before you start.
+1. Star this repository. You must do this before you contribute. Then pick a [good first issue](https://github.com/manishtiwari2/system-design-lab/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Comment that you want to work on it, wait until it is assigned to you, and ask about anything unclear before you start.
 2. Fork the repository on GitHub, then clone your fork and create a branch:
 
    ```bash
