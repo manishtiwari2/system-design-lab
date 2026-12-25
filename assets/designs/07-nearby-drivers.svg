@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="The nearby drivers service. A driver's phone sends pings to the location service, which drops a ping older than the position it has and writes the rest to the one shard that owns the driver's geohash cell (chapters 12 and 16). A rider's search goes to the search service, which works out the rider's cell and its 8 neighbours and asks every shard that owns one of them. Below, a map of nine cells with a shard border running between two columns. The rider stands near the border, and the nearest driver is just across it, on the other shard. Drivers inside the 2 km circle are returned; the others in the nine cells are checked and dropped by real distance.">
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFB224"/></marker></defs>
+<rect width="900" height="460" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" font-weight="700" fill="#ECE8E1">Design "nearby drivers": check 9 cells, not every driver</text>
+
+<rect x="40" y="76" width="130" height="50" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="105" y="98" font-size="15" fill="#ECE8E1" text-anchor="middle">driver app</text>
+<text x="105" y="116" font-size="14" fill="#8B919B" text-anchor="middle">every 4 s</text>
+<line x1="172" y1="101" x2="258" y2="101" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="213" y="92" font-size="14" fill="#8B919B" text-anchor="middle">ping</text>
+<rect x="260" y="76" width="220" height="50" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="370" y="98" font-size="15" fill="#ECE8E1" text-anchor="middle">location service</text>
+<text x="370" y="116" font-size="14" fill="#FF5A4E" text-anchor="middle">drops older pings</text>
+
+<rect x="40" y="166" width="130" height="50" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="105" y="196" font-size="15" fill="#ECE8E1" text-anchor="middle">rider app</text>
+<line x1="172" y1="191" x2="258" y2="191" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="213" y="182" font-size="14" fill="#8B919B" text-anchor="middle">search</text>
+<rect x="260" y="166" width="220" height="50" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
+<text x="370" y="188" font-size="15" fill="#ECE8E1" text-anchor="middle">search service</text>
+<text x="370" y="206" font-size="14" fill="#8B919B" text-anchor="middle">cell + 8 neighbours, ch 16</text>
+
+<rect x="640" y="76" width="220" height="50" rx="8" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="750" y="98" font-size="15" fill="#ECE8E1" text-anchor="middle">shard "g"</text>
+<text x="750" y="116" font-size="14" fill="#8B919B" text-anchor="middle">a geo index, ch 16</text>
+<rect x="640" y="166" width="220" height="50" rx="8" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="750" y="188" font-size="15" fill="#ECE8E1" text-anchor="middle">shard "u"</text>
+<text x="750" y="206" font-size="14" fill="#8B919B" text-anchor="middle">by geohash prefix, ch 12</text>
+<line x1="482" y1="101" x2="638" y2="101" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="560" y="92" font-size="14" fill="#8B919B" text-anchor="middle">to the cell's owner</text>
+<line x1="482" y1="184" x2="638" y2="118" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<line x1="482" y1="191" x2="638" y2="191" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="560" y="210" font-size="14" fill="#8B919B" text-anchor="middle">to every owner</text>
+
+<rect x="40" y="250" width="300" height="156" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<line x1="140" y1="250" x2="140" y2="406" stroke="#262B33" stroke-width="1.5"/>
+<line x1="40" y1="302" x2="340" y2="302" stroke="#262B33" stroke-width="1.5"/>
+<line x1="40" y1="354" x2="340" y2="354" stroke="#262B33" stroke-width="1.5"/>
+<line x1="240" y1="242" x2="240" y2="414" stroke="#ECE8E1" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="222" cy="328" r="46" fill="none" stroke="#FFB224" stroke-width="2"/>
+<circle cx="222" cy="328" r="7" fill="#FFB224"/>
+<circle cx="250" cy="322" r="5" fill="#3DD6B5"/>
+<circle cx="194" cy="342" r="5" fill="#3DD6B5"/>
+<circle cx="208" cy="293" r="5" fill="#3DD6B5"/>
+<circle cx="70" cy="274" r="5" fill="#8B919B"/>
+<circle cx="110" cy="380" r="5" fill="#8B919B"/>
+<circle cx="158" cy="318" r="5" fill="#8B919B"/>
+<circle cx="300" cy="280" r="5" fill="#8B919B"/>
+<circle cx="316" cy="384" r="5" fill="#8B919B"/>
+<circle cx="172" cy="390" r="5" fill="#8B919B"/>
+<text x="140" y="432" font-size="14" fill="#8B919B" text-anchor="middle">shard "g"</text>
+<text x="290" y="432" font-size="14" fill="#8B919B" text-anchor="middle">shard "u"</text>
+
+<text x="390" y="268" font-size="15" font-weight="700" fill="#ECE8E1">The nearest driver can be on another shard</text>
+<text x="390" y="292" font-size="14" fill="#8B919B">Near a cell edge, the closest driver may be one cell over.</text>
+<text x="390" y="312" font-size="14" fill="#8B919B">If that cell has another owner, ask that shard too.</text>
+<circle cx="396" cy="341" r="7" fill="#FFB224"/>
+<text x="414" y="346" font-size="14" fill="#ECE8E1">the rider, and a 2 km circle</text>
+<circle cx="396" cy="367" r="5" fill="#3DD6B5"/>
+<text x="414" y="372" font-size="14" fill="#ECE8E1">within 2 km: returned, nearest first</text>
+<circle cx="396" cy="393" r="5" fill="#8B919B"/>
+<text x="414" y="398" font-size="14" fill="#ECE8E1">in the 9 cells but too far: checked, then dropped</text>
+<text x="390" y="432" font-size="14" fill="#8B919B">A position older than 30 s is removed: that driver has gone.</text>
+</g>
+</svg>
