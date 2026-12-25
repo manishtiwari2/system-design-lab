@@ -121,7 +121,7 @@ Change one line in [demo.py](demo.py), write down what you expect, then run it. 
 ## How it's done in production
 
 - **Nginx** (open source): by default, requests are spread using weighted round robin, and each server's `weight` defaults to 1. `least_conn` picks the server with the fewest active connections, taking weights into account. Its built-in failure handling is *passive*: `max_fails` (default 1) failed attempts within `fail_timeout` (default 10 seconds) mark a server unavailable for that period. Periodic active health checks are part of the commercial subscription.
-- **AWS Application Load Balancer** health-checks each target every `HealthCheckIntervalSeconds` (default 30 for instance and IP targets). It marks a target unhealthy after `UnhealthyThresholdCount` consecutive failures (default 2) and healthy after `HealthyThresholdCount` consecutive passes (default 5). Do the math the demo does: with defaults, a target that dies can keep receiving traffic for up to about a minute, and a recovered one waits about two and a half minutes before it gets traffic again.
+- **AWS Application Load Balancer** health-checks each target every `HealthCheckIntervalSeconds` (default 30 for instance and IP targets). It marks a target unhealthy after `UnhealthyThresholdCount` consecutive failures (default 2) and healthy after `HealthyThresholdCount` consecutive passes (default 5). Do the math the demo does: with defaults, a target that dies can keep receiving traffic for up to about a minute, and a recovered one waits two to two and a half minutes (up to 30 seconds for its first passing check, then four more, 30 seconds apart) before it gets traffic again.
 
 ## Interview angle
 
@@ -153,4 +153,6 @@ Build these yourself in the chapter's code, then run `python challenges.py`. Its
 ## Go further
 
 - Nginx, [ngx_http_upstream_module](https://nginx.org/en/docs/http/ngx_http_upstream_module.html): round robin, `least_conn`, `weight`, `max_fails`, `fail_timeout`.
+- Nginx, [Using nginx as HTTP load balancer](https://nginx.org/en/docs/http/load_balancing.html#nginx_load_balancing_health_checks): the built-in passive (in-band) health checks.
+- Nginx, [ngx_http_upstream_hc_module](https://nginx.org/en/docs/http/ngx_http_upstream_hc_module.html): periodic active health checks, part of the commercial subscription.
 - AWS, [Health checks for Application Load Balancer target groups](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html): intervals and thresholds with defaults.
