@@ -7,7 +7,7 @@ Please read the short [code of conduct](CODE_OF_CONDUCT.md) too.
 
 You need Git and Python 3.11 or newer. There is nothing else to install.
 
-1. Pick a [good first issue](https://github.com/manishtiwari2/system-design-lab/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Comment that you are working on it, and ask about anything unclear before you start.
+1. Pick a [good first issue](https://github.com/manishtiwari2/system-design-lab/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). Comment that you want to work on it, wait until it is assigned to you, and ask about anything unclear before you start.
 2. Fork the repository on GitHub, then clone your fork and create a branch:
 
    ```bash
@@ -20,6 +20,36 @@ You need Git and Python 3.11 or newer. There is nothing else to install.
 4. Commit, push your branch and open a pull request. Put `Closes #<number>` in the description so the issue closes on merge.
 
 CI also runs a basic lint and compile check. It needs nothing from you unless it fails. To run the lint locally (optional): `pip install ruff==0.16.1`, then `ruff check --isolated --select E4,E7,E9,F .`
+
+## Winter of Code Social 2026
+
+This project is part of [Winter of Code Social 2026](https://woc.codesocial.tech). Register there so your merged pull requests earn points.
+
+**Claiming an issue**
+
+- Comment on a `wocs` issue and wait until a maintainer or mentor assigns it to you.
+- Take one issue at a time.
+- If there is no update for 7 days, the issue may be given to someone else.
+
+**Levels and points**
+
+| Label | Work | Points |
+|---|---|---|
+| `level 1` | Small and beginner friendly | 2 |
+| `level 2` | Moderate: more code or understanding | 5 |
+| `level 3` | Large or complex | 11 |
+
+A maintainer or mentor adds `wocs` and one level label to your pull request before merging it. The level cannot change after the merge.
+
+Ask questions on the issue or in the [Code Social Discord](https://discord.gg/MSTNyRSPYW), so others can learn from the answers.
+
+## AI-assisted contributions
+
+You may use AI tools. If you do:
+
+- Say so in the pull request description.
+- Understand every line of your change and be ready to explain it.
+- Run `python learn.py check` yourself.
 
 ## Core rules
 

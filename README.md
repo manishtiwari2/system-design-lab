@@ -226,13 +226,23 @@ The best way to learn any chapter: change one constant in `demo.py`, predict the
 
 Still stuck? [Open an issue](https://github.com/manishtiwari2/system-design-lab/issues/new/choose) with the command, the full output and your Python version.
 
+## Winter of Code Social 2026
+
+This project is part of [Winter of Code Social 2026](https://woc.codesocial.tech). Beginners are welcome.
+
+1. Register on the [WOCS site](https://woc.codesocial.tech), so merged pull requests earn points.
+2. Pick an [open `wocs` issue](https://github.com/manishtiwari2/system-design-lab/issues?q=is%3Aissue+is%3Aopen+label%3Awocs) and comment on it to claim it.
+3. Follow [how WOCS contributions work](CONTRIBUTING.md#winter-of-code-social-2026).
+
+Questions? Ask on the issue or in the [Code Social Discord](https://discord.gg/MSTNyRSPYW).
+
 ## Contributing
 
 Corrections, new chapters and translations are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: every chapter follows the same structure, and CI checks that README output matches a real run.
 
 New here? Pick a [good first issue](https://github.com/manishtiwari2/system-design-lab/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or browse [all open issues](https://github.com/manishtiwari2/system-design-lab/issues):
 
-1. Comment on the issue to say you are working on it, and ask about anything unclear.
+1. Comment on the issue and wait until it is assigned to you. Ask about anything unclear.
 2. Fork the repo and create a branch from `main`.
 3. Make the change and run `python learn.py check`.
 4. Open a pull request with `Closes #<number>` in the description.
