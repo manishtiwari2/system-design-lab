@@ -14,7 +14,7 @@
 <line x1="78" y1="200" x2="214" y2="150" stroke="#FFB224" stroke-width="2" marker-end="url(#am)"/>
 <text x="62" y="236" font-size="14" fill="#8B919B" text-anchor="middle">clients</text>
 <polygon points="250,118 284,150 250,182 216,150" fill="#12151A" stroke="#ECE8E1" stroke-width="2.5"/>
-<text x="250" y="206" font-size="14" fill="#8B919B" text-anchor="middle">load balancer</text>
+<text x="250" y="106" font-size="14" fill="#8B919B" text-anchor="middle">load balancer</text>
 <rect x="430" y="68" width="100" height="44" rx="7" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
 <text x="480" y="96" font-size="16" fill="#ECE8E1" text-anchor="middle">a</text>
 <line x1="286" y1="150" x2="426" y2="90" stroke="#FFB224" stroke-width="2.5" marker-end="url(#am)"/>
@@ -41,30 +41,30 @@
 <rect x="294" y="316" width="234" height="28" fill="#12151A" stroke="#262B33"/>
 <line x1="60" y1="330" x2="840" y2="330" stroke="#8B919B" stroke-width="2"/>
 <line x1="60" y1="326" x2="60" y2="334" stroke="#8B919B" stroke-width="2"/>
-<text x="60" y="352" font-size="13" fill="#8B919B" text-anchor="middle">0</text>
+<text x="60" y="358" font-size="14" fill="#8B919B" text-anchor="middle">0</text>
 <line x1="138" y1="326" x2="138" y2="334" stroke="#8B919B" stroke-width="2"/>
-<text x="138" y="352" font-size="13" fill="#8B919B" text-anchor="middle">2</text>
+<text x="138" y="358" font-size="14" fill="#8B919B" text-anchor="middle">2</text>
 <line x1="216" y1="326" x2="216" y2="334" stroke="#8B919B" stroke-width="2"/>
-<text x="216" y="352" font-size="13" fill="#8B919B" text-anchor="middle">4</text>
+<text x="216" y="358" font-size="14" fill="#8B919B" text-anchor="middle">4</text>
 <line x1="294" y1="326" x2="294" y2="334" stroke="#8B919B" stroke-width="2"/>
-<text x="294" y="352" font-size="13" fill="#8B919B" text-anchor="middle">6</text>
+<text x="294" y="358" font-size="14" fill="#8B919B" text-anchor="middle">6</text>
 <line x1="372" y1="326" x2="372" y2="334" stroke="#8B919B" stroke-width="2"/>
-<text x="372" y="352" font-size="13" fill="#8B919B" text-anchor="middle">8</text>
+<text x="372" y="358" font-size="14" fill="#8B919B" text-anchor="middle">8</text>
 <line x1="450" y1="326" x2="450" y2="334" stroke="#8B919B" stroke-width="2"/>
-<text x="450" y="352" font-size="13" fill="#8B919B" text-anchor="middle">10</text>
+<text x="450" y="358" font-size="14" fill="#8B919B" text-anchor="middle">10</text>
 <line x1="528" y1="326" x2="528" y2="334" stroke="#8B919B" stroke-width="2"/>
-<text x="528" y="352" font-size="13" fill="#8B919B" text-anchor="middle">12</text>
+<text x="528" y="358" font-size="14" fill="#8B919B" text-anchor="middle">12</text>
 <line x1="606" y1="326" x2="606" y2="334" stroke="#8B919B" stroke-width="2"/>
-<text x="606" y="352" font-size="13" fill="#8B919B" text-anchor="middle">14</text>
+<text x="606" y="358" font-size="14" fill="#8B919B" text-anchor="middle">14</text>
 <line x1="684" y1="326" x2="684" y2="334" stroke="#8B919B" stroke-width="2"/>
-<text x="684" y="352" font-size="13" fill="#8B919B" text-anchor="middle">16</text>
+<text x="684" y="358" font-size="14" fill="#8B919B" text-anchor="middle">16</text>
 <line x1="762" y1="326" x2="762" y2="334" stroke="#8B919B" stroke-width="2"/>
-<text x="762" y="352" font-size="13" fill="#8B919B" text-anchor="middle">18</text>
+<text x="762" y="358" font-size="14" fill="#8B919B" text-anchor="middle">18</text>
 <line x1="840" y1="326" x2="840" y2="334" stroke="#8B919B" stroke-width="2"/>
-<text x="840" y="352" font-size="13" fill="#8B919B" text-anchor="middle">20</text>
-<text x="255" y="374" font-size="14" fill="#FF5A4E" text-anchor="middle">dies; 2 failed checks</text>
+<text x="840" y="358" font-size="14" fill="#8B919B" text-anchor="middle">20</text>
+<text x="255" y="378" font-size="14" fill="#FF5A4E" text-anchor="middle">dies; 2 failed checks</text>
 <text x="411" y="308" font-size="14" fill="#8B919B" text-anchor="middle">marked down, no traffic</text>
-<text x="567" y="374" font-size="14" fill="#3DD6B5" text-anchor="middle">back; 2 passes</text>
+<text x="567" y="378" font-size="14" fill="#3DD6B5" text-anchor="middle">back; 2 passes</text>
 <text x="723" y="308" font-size="14" fill="#ECE8E1" text-anchor="middle">in rotation again</text>
 <text x="138" y="306" font-size="14" fill="#ECE8E1" text-anchor="middle">healthy</text>
 </g></svg>
