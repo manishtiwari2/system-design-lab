@@ -91,6 +91,7 @@ RESULT: with no limit, 6,195 of 9,426 answers came too late to be used.
 What to notice:
 
 - **Part 1: accepting everything answered the fewest people in time.** With no limit, 3,231 requests got a useful answer. Refusing 914 raised that to 8,512.
+- **"Hold callers: 0 late" depends on when the timeout starts.** Here it starts when the request is accepted (`HOLD_COUNTS = False`), so time spent blocked doesn't count. Experiment 2 below counts it, and 6,195 answers are late.
 - **Part 2: a 20-second burst became a minute of failure.** The burst ends at 30 s, but with no limit not one request created between 30 and 70 s was answered in time. The queue drains only as fast as the spare capacity: 100 a second minus the 80 still arriving. The service that refuses is back to normal almost at once.
 - **Shedding hurts only the extra traffic.** During the burst it still answered about 7 in 10 requests in time, which is close to the best possible: 100 out of every 150.
 - **Holding callers lost nothing, and the wait didn't disappear.** One caller was blocked for 9.1 s, and callers were still being held at 70 s. The service's own queue never passed 30, so its memory was safe.
@@ -151,6 +152,7 @@ Real systems use both: backpressure between their own parts, and load shedding a
 - **Refusing isn't free.** Reading a request and writing a "no" takes some work. With enough traffic, even that uses up the service, so refuse as early and as cheaply as you can.
 - **Refused callers often retry.** If they all retry at once, the overload feeds itself. Tell them when to come back, and use [backoff and jitter](../13-idempotency-and-retries/) in clients you control.
 - **Not all requests matter equally.** Here every request is the same. Challenge 2 keeps room for the important ones.
+- **Held callers would send less.** Here a held caller waits, but new requests keep arriving at the same rate, as if each came from a different caller. A real program that is blocked can't send its next request, so the traffic itself slows down and the holds are shorter.
 
 ## How it's done in production
 
