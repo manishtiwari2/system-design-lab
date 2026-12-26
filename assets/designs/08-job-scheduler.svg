@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 570" width="900" height="570" role="img" aria-label="A scheduler that holds a lease (chapter 09) first puts a due run on the queue (chapter 06), and second saves the job's next run time in the job table. A worker takes the run, does the job, saves the result together with the run key (chapter 13), and last confirms the run so that it leaves the queue. The run key is the job and its planned time, the same for every repeat. Below, 2,400 runs with crashes. Saving the next time before queueing loses 57 runs. Acknowledging before the job loses 125. Without run keys, 185 are applied twice. This design, with all faults at once, loses 0 and applies 0 twice.">
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFB224"/></marker><marker id="tm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3DD6B5"/></marker></defs>
+<rect width="900" height="570" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" fill="#ECE8E1" font-weight="700">Repeat first, forget last</text>
+<text x="40" y="70" font-size="14" fill="#8B919B">A crash between two steps can repeat a run, but never lose it. The run key makes a repeat harmless.</text>
+<rect x="40" y="130" width="190" height="84" rx="7" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="135" y="156" font-size="15" fill="#ECE8E1" text-anchor="middle">scheduler</text>
+<text x="135" y="178" font-size="14" fill="#8B919B" text-anchor="middle">holds the lease</text>
+<text x="135" y="199" font-size="14" fill="#8B919B" text-anchor="middle">(chapter 09)</text>
+<rect x="330" y="130" width="170" height="84" rx="7" fill="#12151A" stroke="#ECE8E1" stroke-width="1.5"/>
+<text x="415" y="156" font-size="15" fill="#ECE8E1" text-anchor="middle">queue of runs</text>
+<text x="415" y="178" font-size="14" fill="#8B919B" text-anchor="middle">gives runs back</text>
+<text x="415" y="199" font-size="14" fill="#8B919B" text-anchor="middle">(chapter 06)</text>
+<rect x="610" y="130" width="250" height="84" rx="7" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="735" y="156" font-size="15" fill="#ECE8E1" text-anchor="middle">worker</text>
+<text x="735" y="178" font-size="14" fill="#8B919B" text-anchor="middle">does the job, saves result</text>
+<text x="735" y="199" font-size="14" fill="#8B919B" text-anchor="middle">and run key (chapter 13)</text>
+<path d="M232,172 L328,172" fill="none" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="280" y="162" font-size="14" fill="#FFB224" text-anchor="middle">1 queue</text>
+<path d="M502,158 L608,158" fill="none" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="555" y="148" font-size="14" fill="#FFB224" text-anchor="middle">3 take</text>
+<path d="M608,192 L502,192" fill="none" stroke="#3DD6B5" stroke-width="2.2" marker-end="url(#tm)"/>
+<text x="555" y="212" font-size="14" fill="#3DD6B5" text-anchor="middle">4 confirm</text>
+<rect x="40" y="262" width="190" height="58" rx="7" fill="#12151A" stroke="#ECE8E1" stroke-width="1.5"/>
+<text x="135" y="286" font-size="15" fill="#ECE8E1" text-anchor="middle">job table</text>
+<text x="135" y="307" font-size="14" fill="#8B919B" text-anchor="middle">next run times</text>
+<path d="M135,216 L135,260" fill="none" stroke="#3DD6B5" stroke-width="2.2" marker-end="url(#tm)"/>
+<text x="148" y="244" font-size="14" fill="#3DD6B5">2 save the next time</text>
+<text x="330" y="286" font-size="15" fill="#ECE8E1">run key: backup@10:00</text>
+<text x="330" y="307" font-size="14" fill="#8B919B">the job and its planned time, the same for every repeat</text>
+<line x1="40" y1="346" x2="860" y2="346" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="376" font-size="16" fill="#ECE8E1" font-weight="700">2,400 runs with crashes: how many go wrong?</text>
+<text x="330" y="404" font-size="14" fill="#8B919B">lost</text>
+<text x="600" y="404" font-size="14" fill="#8B919B">applied twice</text>
+<text x="40" y="432" font-size="15" fill="#ECE8E1">save the next time before queueing</text>
+<rect x="330" y="416" width="57" height="22" rx="3" fill="#FF5A4E"/>
+<text x="395" y="433" font-size="15" fill="#ECE8E1" font-weight="700">57</text>
+<rect x="600" y="416" width="3" height="22" rx="3" fill="#3DD6B5"/>
+<text x="611" y="433" font-size="15" fill="#ECE8E1" font-weight="700">0</text>
+<text x="40" y="466" font-size="15" fill="#ECE8E1">acknowledge before the job</text>
+<rect x="330" y="450" width="125" height="22" rx="3" fill="#FF5A4E"/>
+<text x="463" y="467" font-size="15" fill="#ECE8E1" font-weight="700">125</text>
+<rect x="600" y="450" width="3" height="22" rx="3" fill="#3DD6B5"/>
+<text x="611" y="467" font-size="15" fill="#ECE8E1" font-weight="700">0</text>
+<text x="40" y="500" font-size="15" fill="#ECE8E1">no run keys</text>
+<rect x="330" y="484" width="3" height="22" rx="3" fill="#3DD6B5"/>
+<text x="341" y="501" font-size="15" fill="#ECE8E1" font-weight="700">0</text>
+<rect x="600" y="484" width="185" height="22" rx="3" fill="#FF5A4E"/>
+<text x="793" y="501" font-size="15" fill="#ECE8E1" font-weight="700">185</text>
+<text x="40" y="534" font-size="15" fill="#3DD6B5">this design, all faults at once</text>
+<rect x="330" y="518" width="3" height="22" rx="3" fill="#3DD6B5"/>
+<text x="341" y="535" font-size="15" fill="#ECE8E1" font-weight="700">0</text>
+<rect x="600" y="518" width="3" height="22" rx="3" fill="#3DD6B5"/>
+<text x="611" y="535" font-size="15" fill="#ECE8E1" font-weight="700">0</text>
+</g></svg>
