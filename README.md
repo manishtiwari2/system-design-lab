@@ -157,6 +157,7 @@ Combine the chapter implementations into complete services and observe their beh
 | [Key-value store](designs/05-kv-store/) | `python learn.py demo designs/05` | A Raft-backed store passes all 50 seeded linearizability checks during faults |
 | [Notification service](designs/06-notification-service/) | `python learn.py demo designs/06` | A circuit breaker keeps a dead SMS provider from slowing email, and one idempotency key stops duplicate messages |
 | [Nearby drivers](designs/07-nearby-drivers/) | `python learn.py demo designs/07` | Nine geohash cells find the 20 nearest drivers by checking 244 of 4,735, with the same answer as checking all of them |
+| [Job scheduler](designs/08-job-scheduler/) | `python learn.py demo designs/08` | 368 scheduler and worker crashes in 2,400 runs, and no run is lost or applied twice |
 | [Coordination service](designs/09-coordination-service/) | `python learn.py demo designs/09` | A lock kept in a Raft log survives every one of 200 leader crashes; with asynchronous replication, 57 crashes give it to two clients |
 
 ### Mock interview topics

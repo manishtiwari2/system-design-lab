@@ -2,6 +2,8 @@
 
 > "Design a distributed job scheduler: users schedule jobs to run at a time or on a cron schedule."
 
+Want to see the core of this design run? [Design 08: job scheduler](../designs/08-job-scheduler/) crashes schedulers and workers 368 times without losing a run or applying one twice. It also shows what happens if you swap two steps, or leave out the run key or the fencing token.
+
 ## 1. Clarify (5 min)
 
 - **Job types?** *One-off ("send this report at 9:00") and recurring ("every hour").*
