@@ -2,6 +2,8 @@
 
 > "Design a small, highly reliable service that stores configuration, leader leases and service membership for the rest of our infrastructure."
 
+Want to see the core of this design run? [Design 09: coordination service](../designs/09-coordination-service/) keeps its locks in a Raft log and crashes the leader 200 times without giving one lock to two clients. It also shows why nodes must not use their own clocks to decide when a lease ends, and why the storage must check the fencing token.
+
 ## 1. Clarify (5 min)
 
 - **What's stored?** *Small values: config, locks, leader leases, service addresses. Kilobytes each, gigabytes total at most.*
