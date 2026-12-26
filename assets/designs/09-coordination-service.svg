@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 510" width="900" height="510" role="img" aria-label="Clients send requests to the leader. The leader stamps each command with a time and adds it to one Raft log agreed by a majority (chapter 18): at 0.0 s A acquires, at 1.2 s B is refused, at 2.1 s B acquires. Five nodes apply the log to their own LockService (chapter 09), whose clock is the time in the log, and all say B holds the lock with token 2. Below, 200 runs with a leader crash. Each node's own clock: nodes disagree in 200, two clients hold the lock in 0. The leader's clock as it is: 0 and 83. The log, continued by each leader: 0 and 0.">
+<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFB224"/></marker><marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8B919B"/></marker></defs>
+<rect width="900" height="510" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="44" font-size="20" fill="#ECE8E1" font-weight="700">Locks and settings that survive a failover</text>
+<text x="40" y="70" font-size="14" fill="#8B919B">Every node applies the same commands with the same times, so every node gives the same answer.</text>
+<rect x="40" y="104" width="170" height="64" rx="7" fill="#12151A" stroke="#ECE8E1" stroke-width="1.5"/>
+<text x="125" y="131" font-size="15" fill="#ECE8E1" text-anchor="middle">clients</text>
+<text x="125" y="152" font-size="14" fill="#8B919B" text-anchor="middle">acquire, put, watch</text>
+<line x1="212" y1="136" x2="266" y2="136" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<rect x="268" y="104" width="190" height="64" rx="7" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="363" y="131" font-size="15" fill="#ECE8E1" text-anchor="middle">leader</text>
+<text x="363" y="152" font-size="14" fill="#FFB224" text-anchor="middle">stamps the time</text>
+<line x1="460" y1="136" x2="514" y2="136" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<rect x="516" y="90" width="344" height="92" rx="7" fill="#12151A" stroke="#ECE8E1" stroke-width="1.5"/>
+<text x="688" y="112" font-size="14" fill="#ECE8E1" text-anchor="middle">one log, agreed by a majority (ch 18)</text>
+<rect x="526" y="122" width="104" height="50" rx="5" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<text x="578" y="142" font-size="14" fill="#FFB224" text-anchor="middle">0.0 s</text>
+<text x="578" y="162" font-size="14" fill="#ECE8E1" text-anchor="middle">A acquires</text>
+<rect x="636" y="122" width="104" height="50" rx="5" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<text x="688" y="142" font-size="14" fill="#FFB224" text-anchor="middle">1.2 s</text>
+<text x="688" y="162" font-size="14" fill="#ECE8E1" text-anchor="middle">B refused</text>
+<rect x="746" y="122" width="104" height="50" rx="5" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<text x="798" y="142" font-size="14" fill="#FFB224" text-anchor="middle">2.1 s</text>
+<text x="798" y="162" font-size="14" fill="#ECE8E1" text-anchor="middle">B acquires</text>
+<text x="40" y="240" font-size="15" fill="#ECE8E1" font-weight="700">Each node keeps its own copy</text>
+<text x="40" y="262" font-size="14" fill="#8B919B">LockService (ch 09), whose</text>
+<text x="40" y="280" font-size="14" fill="#8B919B">clock is the time in the log</text>
+<line x1="322" y1="202" x2="322" y2="220" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
+<rect x="268" y="222" width="108" height="62" rx="7" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="322" y="247" font-size="15" fill="#ECE8E1" text-anchor="middle">node 1</text>
+<text x="322" y="269" font-size="14" fill="#3DD6B5" text-anchor="middle">B, token 2</text>
+<line x1="443" y1="202" x2="443" y2="220" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
+<rect x="389" y="222" width="108" height="62" rx="7" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="443" y="247" font-size="15" fill="#ECE8E1" text-anchor="middle">node 2</text>
+<text x="443" y="269" font-size="14" fill="#3DD6B5" text-anchor="middle">B, token 2</text>
+<line x1="564" y1="202" x2="564" y2="220" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
+<rect x="510" y="222" width="108" height="62" rx="7" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="564" y="247" font-size="15" fill="#ECE8E1" text-anchor="middle">node 3</text>
+<text x="564" y="269" font-size="14" fill="#3DD6B5" text-anchor="middle">B, token 2</text>
+<line x1="685" y1="202" x2="685" y2="220" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
+<rect x="631" y="222" width="108" height="62" rx="7" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="685" y="247" font-size="15" fill="#ECE8E1" text-anchor="middle">node 4</text>
+<text x="685" y="269" font-size="14" fill="#3DD6B5" text-anchor="middle">B, token 2</text>
+<line x1="806" y1="202" x2="806" y2="220" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
+<rect x="752" y="222" width="108" height="62" rx="7" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="806" y="247" font-size="15" fill="#ECE8E1" text-anchor="middle">node 5</text>
+<text x="806" y="269" font-size="14" fill="#3DD6B5" text-anchor="middle">B, token 2</text>
+<path d="M688,184 L688,202 M322,202 L806,202" fill="none" stroke="#8B919B" stroke-width="2"/>
+<line x1="40" y1="312" x2="860" y2="312" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="342" font-size="16" fill="#ECE8E1" font-weight="700">When does a lease end? Each way tested in 200 runs with a leader crash</text>
+<text x="320" y="372" font-size="14" fill="#8B919B">nodes disagree</text>
+<text x="600" y="372" font-size="14" fill="#8B919B">two clients hold the lock</text>
+<text x="40" y="401" font-size="15" fill="#ECE8E1">each node's own clock</text>
+<rect x="320" y="384" width="200" height="22" rx="3" fill="#FF5A4E"/>
+<text x="528" y="401" font-size="15" fill="#ECE8E1" font-weight="700">200</text>
+<rect x="600" y="384" width="3" height="22" rx="3" fill="#3DD6B5"/>
+<text x="611" y="401" font-size="15" fill="#ECE8E1" font-weight="700">0</text>
+<text x="40" y="437" font-size="15" fill="#ECE8E1">the leader's clock, as it is</text>
+<rect x="320" y="420" width="3" height="22" rx="3" fill="#3DD6B5"/>
+<text x="331" y="437" font-size="15" fill="#ECE8E1" font-weight="700">0</text>
+<rect x="600" y="420" width="83" height="22" rx="3" fill="#FF5A4E"/>
+<text x="691" y="437" font-size="15" fill="#ECE8E1" font-weight="700">83</text>
+<text x="40" y="473" font-size="15" fill="#ECE8E1">the log, continued by each leader</text>
+<rect x="320" y="456" width="3" height="22" rx="3" fill="#3DD6B5"/>
+<text x="331" y="473" font-size="15" fill="#ECE8E1" font-weight="700">0</text>
+<rect x="600" y="456" width="3" height="22" rx="3" fill="#3DD6B5"/>
+<text x="611" y="473" font-size="15" fill="#ECE8E1" font-weight="700">0</text>
+</g></svg>
