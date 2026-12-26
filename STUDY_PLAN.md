@@ -68,6 +68,7 @@ After each mock interview, complete the [self-review checklist](interviews/READM
 - [ ] [26 Capacity Estimation](26-capacity-estimation/): turning "100 million a month" into servers with Little's Law, and why latency bends near 100% busy. Every mock interview opens with an estimate, so read it before your next one.
 - [ ] [27 Database Indexes](27-database-indexes/): what an index saves on reads and costs on writes, and why column order decides which queries it can help.
 - [ ] [28 Transactions and Isolation](28-transactions-and-isolation/): why a transaction alone doesn't stop a double booking, and which bugs each isolation level rules out.
+- [ ] [29 Count-Min Sketch](29-count-min-sketch/): counting frequencies in fixed memory, why the estimate never undercounts, and why rare items carry the error.
 - [ ] [30 Backpressure and Load Shedding](30-backpressure-load-shedding/): what to do when requests arrive faster than you can finish them, and why a queue with no limit makes a short burst last a minute. New chapters are added to this list as they're published.
 - [ ] **Optional practice after Day 28.** Run the [Database Indexes demo](27-database-indexes/README.md#run-it) to compare page writes for random and increasing IDs. Then run the [Transactions and Isolation demo](28-transactions-and-isolation/README.md#run-it) to see which isolation levels prevent write skew.
 - [ ] The [news feed mock interview](interviews/11-news-feed.md), now that chapter 26 is done, then [Design 04: news feed](designs/04-news-feed/): "design Twitter's timeline" run three ways, push, pull and the hybrid, on the same traffic. Change one constant and watch the cost move between writes and reads.
@@ -79,7 +80,7 @@ Short on time? The README's [How to study](README.md#how-to-study) section has a
 
 ## Flashcards
 
-[`flashcards/system-design-lab.tsv`](flashcards/system-design-lab.tsv) holds all 232 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the follow-up you'll likely get next.
+[`flashcards/system-design-lab.tsv`](flashcards/system-design-lab.tsv) holds all 240 interview questions from the chapters as an [Anki](https://apps.ankiweb.net/) deck. Anki is a free flashcard app that shows you each card again just before you'd forget it, which is a technique called **spaced repetition**. Each card has the question on the front and the answer hint on the back, plus the follow-up you'll likely get next.
 
 To import it:
 
