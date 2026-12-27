@@ -1,0 +1,53 @@
+# Glossary
+
+Plain-English definitions of key terms from the chapters, in alphabetical order, with a link to the chapter that teaches each one.
+
+- **Allowed lateness** — An extra grace period after a window's watermark passes during which late events are still accepted and the window's result is updated. Taught in [23 Stream Processing & Windowing](23-stream-windowing/).
+- **Async replication** — A replication mode where the primary confirms a write to the client before replicas have received it, trading durability on failover for lower write latency. Taught in [19 Database Replication](19-database-replication/).
+- **Backpressure** — Pushing back on callers (or slowing intake) when a service's queue or capacity is full so work does not pile up past its deadline. Taught in [30 Backpressure & Load Shedding](30-backpressure-load-shedding/).
+- **Bloom filter** — A compact probabilistic bit array that can tell you an item is *definitely not* in a set or *might be* in it, with zero false negatives. Taught in [08 Bloom Filter](08-bloom-filter/).
+- **BM25** — A search ranking formula that scores documents by term frequency (with diminishing returns) and inverse document frequency, normalized by document length. Taught in [22 Inverted Index & Search](22-search-inverted-index/).
+- **B-tree** — A balanced disk-friendly search tree that keeps keys sorted and finds any row in a handful of page reads, at the cost of random page writes on inserts. Taught in [27 Database Indexes](27-database-indexes/).
+- **Cache-aside** — A caching pattern where the application checks the cache first, loads from the database on a miss, and writes the result back to the cache. Taught in [20 Caching Strategies](20-caching-strategies/).
+- **Cache stampede** — A thundering herd of concurrent database queries triggered when a popular cached key expires and many requests miss at once. Taught in [20 Caching Strategies](20-caching-strategies/).
+- **Circuit breaker** — A wrapper around a dependency that trips open after repeated failures and fails fast for a cooldown period instead of waiting on timeouts. Taught in [07 Circuit Breaker](07-circuit-breaker/).
+- **Consistent hashing** — A hashing scheme that places both servers and keys on a ring so adding or removing a server only moves a small fraction of keys. Taught in [03 Consistent Hashing](03-consistent-hashing/).
+- **Count-Min Sketch** — A fixed-size probabilistic data structure that estimates item frequencies in a stream using multiple hash functions, never undercounting. Taught in [29 Count-Min Sketch](29-count-min-sketch/).
+- **Critical path** — The chain of dependent spans in a distributed trace whose durations add up to the total request latency; speeding up work off it saves no time. Taught in [24 Distributed Tracing](24-distributed-tracing/).
+- **Dead-letter queue (DLQ)** — A separate queue where messages are moved after failing processing too many times so they can be inspected without blocking healthy traffic. Taught in [06 Message Queue](06-message-queue/).
+- **Edge cache (CDN)** — A cache placed geographically close to users that serves static or cacheable responses without hitting the origin server. Taught in [21 CDN & Edge Caching](21-cdn-edge-caching/).
+- **ETag** — An HTTP validator header representing a specific version of a resource so a cache or client can revalidate without re-downloading unchanged bytes. Taught in [21 CDN & Edge Caching](21-cdn-edge-caching/).
+- **Event sourcing** — Storing every state change as an append-only sequence of immutable events rather than overwriting the current state in place. Taught in [14 Event Sourcing](14-event-sourcing/).
+- **Fencing token** — A monotonically increasing number issued with a lock or lease so a storage server can reject stale writes from a paused or zombie holder. Taught in [09 Distributed Lock](09-distributed-lock/).
+- **Geohash** — A string encoding of latitude and longitude into a grid cell where nearby points usually share a prefix, though cell boundaries require checking neighbors. Taught in [16 Geohashing](16-geohashing/).
+- **Gossip protocol** — A peer-to-peer dissemination pattern where nodes periodically exchange state with random peers until cluster membership or updates converge. Taught in [15 Gossip Protocol](15-gossip-protocol/).
+- **Hash ring** — The circular keyspace used by consistent hashing where each server owns the arc from the previous server's position up to its own. Taught in [03 Consistent Hashing](03-consistent-hashing/).
+- **Head sampling** — Deciding whether to record a distributed trace at the very start of the request, before knowing if it will fail or be slow. Taught in [24 Distributed Tracing](24-distributed-tracing/).
+- **Hot key** — A single key that receives a disproportionate share of traffic, capable of overloading one cache node or shard. Taught in [20 Caching Strategies](20-caching-strategies/).
+- **Idempotency key** — A client-generated unique token sent with a mutating request so retries return the original result instead of applying the operation twice. Taught in [13 Idempotency Keys & Retries](13-idempotency-and-retries/).
+- **Inverted index** — A mapping from each term to the list of documents (postings) that contain it, enabling fast full-text search without scanning every document. Taught in [22 Inverted Index & Search](22-search-inverted-index/).
+- **Jitter** — Adding randomness to retry backoff delays so many failing clients do not retry at the exact same instant and create a synchronized spike. Taught in [13 Idempotency Keys & Retries](13-idempotency-and-retries/).
+- **Leader election** — A protocol by which a cluster of nodes agrees on a single coordinator and replaces it if it fails. Taught in [10 Leader Election](10-leader-election/).
+- **Least connections** — A load-balancing strategy that routes each new request to the backend server currently handling the fewest active requests. Taught in [04 Load Balancer](04-load-balancer/).
+- **Load shedding** — Intentionally dropping or rejecting excess requests early when a system is overloaded so the remaining requests can finish on time. Taught in [30 Backpressure & Load Shedding](30-backpressure-load-shedding/).
+- **LRU cache** — A bounded cache that evicts the least recently used item when full, keeping frequently accessed items in memory. Taught in [02 LRU Cache](02-lru-cache/).
+- **LSM tree** — A Log-Structured Merge-tree that buffers writes in memory and flushes sorted runs sequentially to disk, trading read amplification for fast writes. Taught in [27 Database Indexes](27-database-indexes/).
+- **Merkle tree** — A hash tree where each parent node hashes its children, allowing two replicas to pinpoint differing data ranges in logarithmic steps. Taught in [17 Merkle Trees](17-merkle-trees/).
+- **Optimistic concurrency control** — Checking an expected version number on write and rejecting the update if another writer changed the record in the meantime. Taught in [14 Event Sourcing](14-event-sourcing/).
+- **Poison message** — A malformed or unprocessable message that repeatedly fails and would loop forever without a retry limit and dead-letter queue. Taught in [06 Message Queue](06-message-queue/).
+- **Quorum** — The minimum number of nodes (typically a majority) that must agree on a read, write, or vote for an operation to succeed safely. Taught in [18 Raft Consensus](18-raft-consensus/).
+- **Raft** — A consensus algorithm that keeps a replicated log consistent across a cluster using leader election, heartbeats, and majority quorums. Taught in [18 Raft Consensus](18-raft-consensus/).
+- **Range sharding** — Partitioning data across shards by contiguous key ranges, which supports range queries well but can concentrate sequential writes on one shard. Taught in [12 Database Sharding](12-database-sharding/).
+- **Read committed** — An isolation level that prevents dirty reads but still allows non-repeatable reads and lost updates between concurrent transactions. Taught in [28 Transactions & Isolation](28-transactions-and-isolation/).
+- **Replication lag** — The delay between a write committing on the primary database and appearing on a read replica. Taught in [19 Database Replication](19-database-replication/).
+- **Semi-sync replication** — A replication mode where the primary waits for at least one replica to acknowledge a write before confirming it to the client. Taught in [19 Database Replication](19-database-replication/).
+- **Serializable** — The strongest transaction isolation level, guaranteeing that concurrent transactions produce the same result as if they ran one after another. Taught in [28 Transactions & Isolation](28-transactions-and-isolation/).
+- **Single-flight** — Coalescing concurrent identical cache misses into one in-flight backend fetch and sharing its result with all waiting callers. Taught in [20 Caching Strategies](20-caching-strategies/).
+- **Sliding window** — A rate-limiting or stream-processing window that tracks events over a moving time interval rather than fixed calendar boundaries. Taught in [01 Rate Limiter](01-rate-limiter/).
+- **Snapshot isolation** — An isolation level where each transaction reads from a consistent point-in-time snapshot, preventing dirty reads but still allowing write skew. Taught in [28 Transactions & Isolation](28-transactions-and-isolation/).
+- **Tail sampling** — Deciding whether to keep a distributed trace after the request finishes, so all errors and slow traces can be retained. Taught in [24 Distributed Tracing](24-distributed-tracing/).
+- **Token bucket** — A rate-limiting algorithm that refills tokens at a steady rate up to a burst capacity, allowing short bursts while enforcing an average rate. Taught in [01 Rate Limiter](01-rate-limiter/).
+- **Visibility timeout** — The duration a message queue hides an in-flight message from other workers before assuming the worker crashed and redelivering it. Taught in [06 Message Queue](06-message-queue/).
+- **Watermark** — A moving timestamp threshold in stream processing estimating that all events earlier than it have arrived, triggering window results. Taught in [23 Stream Processing & Windowing](23-stream-windowing/).
+- **Write-ahead log (WAL)** — An append-only log on disk where every change is recorded before being applied to data pages, enabling crash recovery. Taught in [11 Write-Ahead Log](11-write-ahead-log/).
+- **Write-through** — A caching strategy where every write goes to both the cache and the backing store synchronously, keeping the cache warm and consistent. Taught in [20 Caching Strategies](20-caching-strategies/).

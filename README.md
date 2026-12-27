@@ -38,7 +38,7 @@ python quiz.py 03           # quiz yourself on that chapter
 
 Then read the chapter's README, for example [03 Consistent Hashing](03-consistent-hashing/).
 
-[First-hour guide](START_HERE.md) · [4-week study plan](STUDY_PLAN.md) · [Mock interviews](interviews/) · [End-to-end designs](designs/) · [Cheat sheet](CHEATSHEET.md) · [Troubleshooting](#troubleshooting)
+[First-hour guide](START_HERE.md) · [4-week study plan](STUDY_PLAN.md) · [Mock interviews](interviews/) · [End-to-end designs](designs/) · [Cheat sheet](CHEATSHEET.md) · [Glossary](GLOSSARY.md) · [Troubleshooting](#troubleshooting)
 
 **Have an hour?** [START_HERE.md](START_HERE.md) is a guided first hour: four demos, and a question to answer before each one, so you find out what you actually expected.
 
