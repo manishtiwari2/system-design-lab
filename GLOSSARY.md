@@ -13,7 +13,7 @@ Plain-English definitions of key terms from the chapters, in alphabetical order,
 - **Circuit breaker** — A wrapper around a dependency that trips open after repeated failures and fails fast for a cooldown period instead of waiting on timeouts. Taught in [07 Circuit Breaker](07-circuit-breaker/).
 - **Consistent hashing** — A hashing scheme that places both servers and keys on a ring so adding or removing a server only moves a small fraction of keys. Taught in [03 Consistent Hashing](03-consistent-hashing/).
 - **Count-Min Sketch** — A fixed-size probabilistic data structure that estimates item frequencies in a stream using multiple hash functions, never undercounting. Taught in [29 Count-Min Sketch](29-count-min-sketch/).
-- **Critical path** — The chain of dependent spans in a distributed trace whose durations add up to the total request latency; speeding up work off it saves no time. Taught in [24 Distributed Tracing](24-distributed-tracing/).
+- **Critical path** — The chain of spans that a request actually waited on in a distributed trace; speeding up work off it saves no time. Taught in [24 Distributed Tracing](24-distributed-tracing/).
 - **Dead-letter queue (DLQ)** — A separate queue where messages are moved after failing processing too many times so they can be inspected without blocking healthy traffic. Taught in [06 Message Queue](06-message-queue/).
 - **Edge cache (CDN)** — A cache placed geographically close to users that serves static or cacheable responses without hitting the origin server. Taught in [21 CDN & Edge Caching](21-cdn-edge-caching/).
 - **ETag** — An HTTP validator header representing a specific version of a resource so a cache or client can revalidate without re-downloading unchanged bytes. Taught in [21 CDN & Edge Caching](21-cdn-edge-caching/).
@@ -30,7 +30,7 @@ Plain-English definitions of key terms from the chapters, in alphabetical order,
 - **Leader election** — A protocol by which a cluster of nodes agrees on a single coordinator and replaces it if it fails. Taught in [10 Leader Election](10-leader-election/).
 - **Least connections** — A load-balancing strategy that routes each new request to the backend server currently handling the fewest active requests. Taught in [04 Load Balancer](04-load-balancer/).
 - **Load shedding** — Intentionally dropping or rejecting excess requests early when a system is overloaded so the remaining requests can finish on time. Taught in [30 Backpressure & Load Shedding](30-backpressure-load-shedding/).
-- **LRU cache** — A bounded cache that evicts the least recently used item when full, keeping frequently accessed items in memory. Taught in [02 LRU Cache](02-lru-cache/).
+- **LRU cache** — A bounded cache that evicts the least recently used item when full, betting that recently used items will be needed again. Taught in [02 LRU Cache](02-lru-cache/).
 - **LSM tree** — A Log-Structured Merge-tree that buffers writes in memory and flushes sorted runs sequentially to disk, trading read amplification for fast writes. Taught in [27 Database Indexes](27-database-indexes/).
 - **Merkle tree** — A hash tree where each parent node hashes its children, allowing two replicas to pinpoint differing data ranges in logarithmic steps. Taught in [17 Merkle Trees](17-merkle-trees/).
 - **Optimistic concurrency control** — Checking an expected version number on write and rejecting the update if another writer changed the record in the meantime. Taught in [14 Event Sourcing](14-event-sourcing/).
