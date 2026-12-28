@@ -58,10 +58,12 @@ Plain-English definitions of key terms from the chapters, in alphabetical order,
 - **Read committed** — An isolation level that prevents dirty reads but still allows non-repeatable reads and lost updates between concurrent transactions. Taught in [28 Transactions & Isolation](28-transactions-and-isolation/).
 - **Read-your-writes** — A guarantee that after writing, a user's later reads show that write, even when replicas lag. Taught in [19 Database Replication](19-database-replication/).
 - **Replication lag** — The delay between a write committing on the primary database and appearing on a read replica. Taught in [19 Database Replication](19-database-replication/).
+- **Self-preservation** — A registry safeguard that pauses instance eviction when too many heartbeats drop at once, preventing a network partition from wiping the catalog. Taught in [31 Service Discovery](31-service-discovery/).
 - **Round robin** — Sending requests to each backend in turn, without looking at how busy any of them is. Taught in [04 Load Balancer](04-load-balancer/).
 - **Scatter-gather** — A query that must ask every shard and merge the answers, so it waits for the slowest one. Taught in [12 Database Sharding](12-database-sharding/).
 - **Semi-sync replication** — A replication mode where the primary waits for at least one replica to acknowledge a write before confirming it to the client. Taught in [19 Database Replication](19-database-replication/).
 - **Serializable** — The strongest transaction isolation level, guaranteeing that concurrent transactions produce the same result as if they ran one after another. Taught in [28 Transactions & Isolation](28-transactions-and-isolation/).
+- **Service registry** — A central directory where service instances register their address, renew leases with heartbeats, and get evicted when they stop answering. Taught in [31 Service Discovery](31-service-discovery/).
 - **Single-flight** — Coalescing concurrent identical cache misses into one in-flight backend fetch and sharing its result with all waiting callers. Taught in [20 Caching Strategies](20-caching-strategies/).
 - **Sliding window** — A rate-limiting or stream-processing window that tracks events over a moving time interval rather than fixed calendar boundaries. Taught in [01 Rate Limiter](01-rate-limiter/).
 - **Snapshot isolation** — An isolation level where each transaction reads from a consistent point-in-time snapshot, preventing dirty reads but still allowing write skew. Taught in [28 Transactions & Isolation](28-transactions-and-isolation/).

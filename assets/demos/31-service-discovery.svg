@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 294" width="664" height="294" role="img" aria-label="Terminal running python demo.py">
+<style>text{font-family:ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace;font-size:13px;white-space:pre}.l{opacity:0}@media (prefers-reduced-motion:reduce){*{animation:none!important}.l{opacity:1}.t{display:none}}@keyframes type{0%{transform:translateX(0)}15.96%,100%{transform:translateX(126px)}}.t{animation:type 7.52s steps(16) infinite}@keyframes a0{0%,15.96%{opacity:0}16.62%,96.01%{opacity:1}100%{opacity:0}}.a0{animation:a0 7.52s linear infinite}@keyframes a1{0%,17.55%{opacity:0}18.22%,96.01%{opacity:1}100%{opacity:0}}.a1{animation:a1 7.52s linear infinite}@keyframes a2{0%,19.15%{opacity:0}19.81%,96.01%{opacity:1}100%{opacity:0}}.a2{animation:a2 7.52s linear infinite}@keyframes a3{0%,20.74%{opacity:0}21.41%,96.01%{opacity:1}100%{opacity:0}}.a3{animation:a3 7.52s linear infinite}@keyframes a4{0%,22.34%{opacity:0}23.01%,96.01%{opacity:1}100%{opacity:0}}.a4{animation:a4 7.52s linear infinite}@keyframes a5{0%,23.94%{opacity:0}24.60%,96.01%{opacity:1}100%{opacity:0}}.a5{animation:a5 7.52s linear infinite}@keyframes a6{0%,25.53%{opacity:0}26.20%,96.01%{opacity:1}100%{opacity:0}}.a6{animation:a6 7.52s linear infinite}@keyframes a7{0%,27.13%{opacity:0}27.79%,96.01%{opacity:1}100%{opacity:0}}.a7{animation:a7 7.52s linear infinite}@keyframes a8{0%,28.72%{opacity:0}29.39%,96.01%{opacity:1}100%{opacity:0}}.a8{animation:a8 7.52s linear infinite}@keyframes a9{0%,30.32%{opacity:0}30.98%,96.01%{opacity:1}100%{opacity:0}}.a9{animation:a9 7.52s linear infinite}@keyframes a10{0%,31.91%{opacity:0}32.58%,96.01%{opacity:1}100%{opacity:0}}.a10{animation:a10 7.52s linear infinite}</style>
+<rect width="664" height="294" rx="10" fill="#0B0D10" stroke="#2A313B" stroke-width="1.5"/>
+<path d="M0,10 a10,10 0 0 1 10,-10 h644 a10,10 0 0 1 10,10 v18 h-664 z" fill="#151A21"/>
+<circle cx="18" cy="14" r="5" fill="#FF5A4E"/><circle cx="36" cy="14" r="5" fill="#FFB224"/><circle cx="54" cy="14" r="5" fill="#3DD6B5"/>
+<text x="332.0" y="18" fill="#8B919B" text-anchor="middle" font-size="12">python demo.py</text>
+<text x="24" y="58" fill="#FFB224">$ python demo.py</text>
+<rect class="t" x="23" y="44" width="126px" height="20" fill="#0B0D10"/>
+<text class="l a0" x="24" y="76" fill="#ECE8E1">== Part 1: Registration &amp; Heartbeat Expiry ==</text>
+<text class="l a1" x="24" y="94" fill="#ECE8E1">t=0s: registered [&#x27;orders-1&#x27;, &#x27;orders-2&#x27;, &#x27;orders-3&#x27;]</text>
+<text class="l a2" x="24" y="112" fill="#ECE8E1">t=12s: evicted [&#x27;orders-3&#x27;], remaining [&#x27;orders-1&#x27;, &#x27;orders-2&#x27;]</text>
+<text class="l a3" x="24" y="130" fill="#ECE8E1"></text>
+<text class="l a4" x="24" y="148" fill="#ECE8E1">== Part 2: Stale Client Cache vs. Fresh Lookup ==</text>
+<text class="l a5" x="24" y="166" fill="#ECE8E1">t=0s: routed [&#x27;pay-1&#x27;, &#x27;pay-2&#x27;, &#x27;pay-1&#x27;, &#x27;pay-2&#x27;] (registry lookups: 1)</text>
+<text class="l a6" x="24" y="184" fill="#ECE8E1">t=2s (cached): still routed [&#x27;pay-1&#x27;, &#x27;pay-2&#x27;] (registry lookups: 1)</text>
+<text class="l a7" x="24" y="202" fill="#ECE8E1">t=5s (refreshed): routed [&#x27;pay-1&#x27;, &#x27;pay-1&#x27;] (registry lookups: 2)</text>
+<text class="l a8" x="24" y="220" fill="#ECE8E1"></text>
+<text class="l a9" x="24" y="238" fill="#ECE8E1">== Part 3: Registry Outage &amp; Stale-Cache Fallback ==</text>
+<text class="l a10" x="24" y="256" fill="#ECE8E1">t=6s (registry down): served [&#x27;cat-1&#x27;, &#x27;cat-2&#x27;] via stale cache (fallbacks: 1)</text>
+</svg>

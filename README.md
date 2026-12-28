@@ -90,6 +90,7 @@ You can also run `python demo.py` and `python -m unittest` directly inside any c
 | 30 | [Backpressure & Load Shedding](30-backpressure-load-shedding/) | A 20-second burst makes 6,195 of 9,426 answers too late when the queue has no limit; refusing 914 requests early leaves 0 late, and holding callers refuses none but blocks one for 9.1 s |
 | 13 | [Idempotency Keys & Retries](13-idempotency-and-retries/) | Lost replies charge 181 customers twice without idempotency keys and none with them; jitter cuts a 1,000-request retry spike to 165 |
 | 24 | [Distributed Tracing](24-distributed-tracing/) | Halving a service off the critical path saves 0 ms, on it 29 ms; one service dropping `traceparent` splits a trace in two; head sampling keeps 4 of 34 failures, tail sampling all 34 |
+| 31 | [Service Discovery](31-service-discovery/) | Heartbeat expiry evicts dead instances, a 5 s client cache serves stale routes until refresh, and stale-cache fallback keeps routing during a registry outage |
 
 ### Part 2 · Storing and finding data at scale
 
