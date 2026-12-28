@@ -32,10 +32,10 @@ t=6s (registry down): served ['cat-1', 'cat-2'] via stale cache (fallbacks: 1)
 
 All in [discovery.py](discovery.py):
 
-- [`Instance`](discovery.py#L20-L30): represents a registered service instance with its `healthy` flag, `last_heartbeat`, and `ttl`.
-- [`ServiceRegistry`](discovery.py#L33-L99): stores instances per service, renews leases via `heartbeat()`, removes expired entries in `evict_expired()`, and filters healthy, non-expired instances in `discover()`.
-- [`DiscoveryClient`](discovery.py#L102-L125): caches `discover()` results for `cache_ttl` seconds and falls back to the stale list if `RegistryUnavailableError` is raised.
-- [`ClientSideRouter`](discovery.py#L128-L140) and [`ServerSideRouter`](discovery.py#L143-L155): compare client-side round-robin routing (via `DiscoveryClient`) with server-side routing (querying `ServiceRegistry` directly).
+- [`Instance`](discovery.py#L20-L29): represents a registered service instance with its `healthy` flag, `last_heartbeat`, and `ttl`.
+- [`ServiceRegistry`](discovery.py#L32-L102): stores instances per service, renews leases via `heartbeat()`, removes expired entries in `evict_expired()`, and filters healthy, non-expired instances in `discover()`.
+- [`DiscoveryClient`](discovery.py#L105-L128): caches `discover()` results for `cache_ttl` seconds and falls back to the stale list if `RegistryUnavailableError` is raised.
+- [`ClientSideRouter`](discovery.py#L131-L144) and [`ServerSideRouter`](discovery.py#L147-L160): compare client-side round-robin routing (via `DiscoveryClient`) with server-side routing (querying `ServiceRegistry` directly).
 
 ## Run it
 
