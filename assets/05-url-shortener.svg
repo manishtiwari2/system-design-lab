@@ -9,11 +9,11 @@
 <line x1="330" y1="127" x2="378" y2="127" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
 <rect x="380" y="100" width="170" height="56" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
 <text x="465.0" y="129.0" font-size="15" fill="#ECE8E1" text-anchor="middle">code generator</text>
-<text x="465.0" y="144.0" font-size="13" fill="#8B919B" text-anchor="middle">sequential or random</text>
+<text x="465.0" y="144.0" font-size="14" fill="#8B919B" text-anchor="middle">sequential or random</text>
 <line x1="552" y1="127" x2="610" y2="127" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
 <rect x="612" y="100" width="130" height="56" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
 <text x="677.0" y="129.0" font-size="15" fill="#ECE8E1" text-anchor="middle">store</text>
-<text x="677.0" y="144.0" font-size="13" fill="#8B919B" text-anchor="middle">code -> URL</text>
+<text x="677.0" y="144.0" font-size="14" fill="#8B919B" text-anchor="middle">code -> URL</text>
 <text x="770" y="132" font-size="15" fill="#FFB224" font-family="ui-monospace, Menlo, Consolas, monospace">aZ3</text>
 <line x1="744" y1="127" x2="762" y2="127" stroke="#8B919B" stroke-width="2.2" marker-end="url(#mm)"/>
 <text x="40" y="212" font-size="14" fill="#8B919B">REDIRECT</text>
@@ -21,10 +21,10 @@
 <line x1="130" y1="247" x2="198" y2="247" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
 <rect x="200" y="220" width="150" height="56" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
 <text x="275.0" y="249.0" font-size="15" fill="#ECE8E1" text-anchor="middle">LRU cache</text>
-<text x="275.0" y="264.0" font-size="13" fill="#8B919B" text-anchor="middle">chapter 02</text>
-<text x="275" y="300" font-size="13" fill="#3DD6B5" text-anchor="middle">hit: done</text>
+<text x="275.0" y="264.0" font-size="14" fill="#8B919B" text-anchor="middle">chapter 02</text>
+<text x="275" y="300" font-size="14" fill="#3DD6B5" text-anchor="middle">hit: done</text>
 <line x1="352" y1="247" x2="610" y2="247" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
-<text x="480" y="238" font-size="13" fill="#FFB224" text-anchor="middle">miss: read the store, fill the cache</text>
+<text x="480" y="238" font-size="14" fill="#FFB224" text-anchor="middle">miss: read the store, fill the cache</text>
 <rect x="612" y="220" width="130" height="56" rx="8" fill="#12151A" stroke="#ECE8E1" stroke-width="2"/>
 <text x="677.0" y="253.0" font-size="15" fill="#ECE8E1" text-anchor="middle">store</text>
 <path d="M677,278 C 677,330 275,330 275,306" fill="none" stroke="#8B919B" stroke-width="1.8" stroke-dasharray="4 5"/>
