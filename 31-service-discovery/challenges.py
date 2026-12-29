@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import unittest
 
-from discovery import Instance, ServiceRegistry
+from discovery import ServiceRegistry
 
 
 class ChallengeTest(unittest.TestCase):
