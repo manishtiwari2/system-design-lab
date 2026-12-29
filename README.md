@@ -1,6 +1,6 @@
 # System Design Lab
 
-**Run 30 system design concepts in plain Python and watch each one work, with nothing to install.**
+**Run 31 system design concepts in plain Python and watch each one work, with nothing to install.**
 
 [![CI](https://github.com/manishtiwari2/system-design-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/manishtiwari2/system-design-lab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -50,7 +50,7 @@ Then read the chapter's README, for example [03 Consistent Hashing](03-consisten
 
 **Most system design resources tell you how things work. This one lets you run them.**
 
-30 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
+31 core system design concepts, each as roughly 150 lines of readable Python that you run with one command, and that **shows you the idea working**: the double charge an idempotency key prevents, the 80% of keys that move when you add a server to `hash % N`, the committed write a Raft cluster refuses to lose. Each chapter then tells you what real systems do differently, and what interviewers will ask you about it.
 
 - **Runnable, not just readable.** `python demo.py` prints the concept happening. No frameworks, no `pip install`: Python 3.11+ standard library only.
 - **Every number is real.** CI checks each README's output against a fresh run on Linux and Windows on every push, and on macOS daily. Nothing is typed by hand.
@@ -189,7 +189,7 @@ A 120-question multiple-choice quiz (4 per chapter, separate from the 240 interv
 
 ## Night-before cheat sheet
 
-[CHEATSHEET.md](CHEATSHEET.md) puts all 30 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
+[CHEATSHEET.md](CHEATSHEET.md) puts all 31 chapters on one page: the idea, the trade-off, the number to remember from each demo, and the interview question it answers.
 
 [NUMBERS.md](NUMBERS.md) is the page of figures for estimates: latencies, powers of two, requests per day to per second, and the downtime each nine allows. A test recalculates every computed figure on it.
 

@@ -1,5 +1,7 @@
 # 31 · Service Discovery
 
+![Animated recording of the demo](../assets/demos/31-service-discovery.svg)
+
 ## The problem
 
 In a dynamic cluster, containers and VMs start, crash, and scale up on changing IP addresses and ports. Hardcoding hostnames breaks on the first deploy, and DNS alone caches stale records past a crash. Services need a live directory where instances register themselves, renew leases with heartbeats, and disappear quickly when they stop answering.
@@ -28,6 +30,19 @@ t=6s (registry down): served ['cat-1', 'cat-2'] via stale cache (fallbacks: 1)
 ```
 <!-- demo-output:end -->
 
+![Service discovery architecture](../assets/31-service-discovery.svg)
+
+## How it works
+
+1. **Register & renew:** Each instance registers its `host:port` and `ttl` in `ServiceRegistry`, then sends periodic `heartbeat()` calls to reset `last_heartbeat`.
+2. **Evict & filter:** `evict_expired()` removes instances whose lease timed out, and `discover()` returns only `healthy`, non-expired instances.
+3. **Cache & degrade gracefully:** `DiscoveryClient` caches `discover()` results for `cache_ttl` seconds to cut registry load, and falls back to its stale cache if `RegistryUnavailableError` is raised.
+
+## Trade-offs
+
+- **Client-side vs. server-side discovery:** Client-side (`ClientSideRouter`) saves a load-balancer hop but requires discovery/caching logic in every client runtime; server-side (`ServerSideRouter`) keeps clients simple behind one VIP.
+- **Short vs. long cache TTL:** A short `cache_ttl` detects dead instances faster but sends more lookups to the registry; a longer `cache_ttl` lowers registry load at the cost of routing to recently stopped instances until refresh.
+
 ## The code
 
 All in [discovery.py](discovery.py):
@@ -48,7 +63,7 @@ python -m unittest
 
 - **HashiCorp Consul** maintains a service catalog backed by Raft consensus and active health checks (HTTP, TCP, or TTL heartbeats); unhealthy nodes are excluded from DNS and HTTP API discovery responses.
 - **Netflix Eureka** uses client-side discovery: clients cache the registry locally, send periodic heartbeats (default 30 s), and rely on **self-preservation mode**—if too many heartbeats drop at once (e.g., a network partition), Eureka stops evicting instances so a partition doesn't wipe the entire catalog.
-- **Kubernetes** provides server-side discovery via `Service` objects, `EndpointSlice`s, and `kube-proxy` / CoreDNS: pods are added to `EndpointSlice`s when their readiness probes pass and removed when they fail or terminate.
+- **Kubernetes** provides server-side discovery via `Service` objects, `EndpointSlice`s, and `kube-proxy` / CoreDNS: pods that pass their readiness probes are marked ready in the `EndpointSlice`, and pods that fail stay in the `EndpointSlice` marked not ready so `kube-proxy` stops routing new traffic to them.
 
 ## Interview angle
 
@@ -77,7 +92,7 @@ Build these yourself in `discovery.py`, then run `python challenges.py`.
 
 ## Go further
 
-- HashiCorp Consul, [Service Discovery & Health Checks](https://developer.hashicorp.com/consul/docs/concepts/service-discovery): catalog, Raft backing, and active/TTL health checks.
-- Netflix Eureka, [Eureka at a glance](https://github.com/Netflix/eureka/wiki/Eureka-at-a-glance): client-side discovery, caching, and self-preservation mode.
+- HashiCorp Consul, [Consensus Protocol](https://developer.hashicorp.com/consul/docs/architecture/consensus) and [Health Checks](https://developer.hashicorp.com/consul/docs/services/usage/checks): Raft-backed catalog and active/TTL health checks.
+- Netflix Eureka, [Server Self-Preservation Mode](https://github.com/Netflix/eureka/wiki/Server-Self-Preservation-Mode) and [Eureka at a glance](https://github.com/Netflix/eureka/wiki/Eureka-at-a-glance): client-side discovery, caching, and pausing evictions during partitions.
 - Kubernetes, [Service](https://kubernetes.io/docs/concepts/services-networking/service/) and [EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/): server-side discovery and readiness-driven endpoints.
 - [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035): Domain Names — Implementation and Specification (DNS TTLs and caching).
