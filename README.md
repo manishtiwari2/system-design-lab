@@ -118,6 +118,7 @@ You can also run `python demo.py` and `python -m unittest` directly inside any c
 | 14 | [Event Sourcing](14-event-sourcing/) | Two servers overdraw an account to -50 without a version check; with one, the second withdrawal is re-decided and refused |
 | 19 | [Database Replication](19-database-replication/) | Reading 50 ms after a write, 101 of 200 users saw stale data on a replica; async failover lost 3 confirmed writes, semi-sync 27 when its acking replica died too |
 | 23 | [Stream Processing & Windowing](23-stream-windowing/) | Counting by arrival time puts 3,148 taps in the wrong minute; a 30 s watermark makes first results 96.7% complete, and allowed lateness makes every count exact |
+| 33 | [Vector Clocks](33-vector-clocks/) | Physical clock drift drops a write under LWW, while vector clocks preserve concurrent siblings (`{A:1}` and `{B:1}`) and reconcile them to `{A:2, B:1}` |
 | 32 | [Saga Pattern](32-saga-pattern/) | A shipping failure after inventory reservation and payment triggers reverse-order compensations, restoring `stock=10` and `balance=200` with idempotent retries |
 
 ### Part 4 · Coordinating many machines

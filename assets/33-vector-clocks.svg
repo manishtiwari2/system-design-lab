@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="720" height="260" rx="8" fill="#0d1117"/>
+  <rect x="24" y="34" width="164" height="64" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="106" y="60" text-anchor="middle" fill="#f0f6fc" font-size="15" font-weight="600">Node A: {A:1}</text>
+  <text x="106" y="82" text-anchor="middle" fill="#8b949e" font-size="14">write "python"</text>
+
+  <rect x="24" y="154" width="164" height="64" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="106" y="180" text-anchor="middle" fill="#f0f6fc" font-size="15" font-weight="600">Node B: {B:1}</text>
+  <text x="106" y="202" text-anchor="middle" fill="#8b949e" font-size="14">write "distributed"</text>
+
+  <rect x="266" y="92" width="188" height="72" rx="6" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+  <text x="360" y="120" text-anchor="middle" fill="#f0f6fc" font-size="15" font-weight="600">Concurrent Siblings</text>
+  <text x="360" y="144" text-anchor="middle" fill="#d29922" font-size="14">{A:1} || {B:1}</text>
+
+  <rect x="532" y="92" width="164" height="72" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="614" y="120" text-anchor="middle" fill="#f0f6fc" font-size="15" font-weight="600">Reconciled</text>
+  <text x="614" y="144" text-anchor="middle" fill="#3fb950" font-size="14">{A:2, B:1}</text>
+
+  <line x1="188" y1="66" x2="264" y2="115" stroke="#58a6ff" stroke-width="1.5"/>
+  <line x1="188" y1="186" x2="264" y2="139" stroke="#58a6ff" stroke-width="1.5"/>
+  <line x1="454" y1="128" x2="530" y2="128" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="492" y="114" text-anchor="middle" fill="#3fb950" font-size="14">reconcile()</text>
+</svg>

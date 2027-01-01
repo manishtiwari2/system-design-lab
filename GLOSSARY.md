@@ -72,6 +72,7 @@ Plain-English definitions of key terms from the chapters, in alphabetical order,
 - **Tail sampling** — Deciding whether to keep a distributed trace after the request finishes, so all errors and slow traces can be retained. Taught in [24 Distributed Tracing](24-distributed-tracing/).
 - **Tenant isolation** — Keeping each customer's data closed to other customers in a shared system, checked before any other rule. Taught in [25 Authorization](25-authorization/).
 - **Token bucket** — A rate-limiting algorithm that refills tokens at a steady rate up to a burst capacity, allowing short bursts while enforcing an average rate. Taught in [01 Rate Limiter](01-rate-limiter/).
+- **Vector clock** — A per-node logical counter map (`{node_id: count}`) that tracks causality so a store can distinguish happened-before overwrites from concurrent conflicts. Taught in [33 Vector Clocks](33-vector-clocks/).
 - **Utilization** — The share of time that workers are busy; waiting time rises sharply as it gets near 100%. Taught in [26 Capacity estimation](26-capacity-estimation/).
 - **Virtual node** — One of many points a server gets on a hash ring, which evens out how many keys each server owns. Taught in [03 Consistent Hashing](03-consistent-hashing/).
 - **Visibility timeout** — The duration a message queue hides an in-flight message from other workers before assuming the worker crashed and redelivering it. Taught in [06 Message Queue](06-message-queue/).

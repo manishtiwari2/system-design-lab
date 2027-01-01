@@ -40,6 +40,7 @@ Every chapter on one page: the idea, the trade-off, a number worth remembering (
 | [14 Event Sourcing](14-event-sourcing/) | Store events, not state; state is a fold over the events | Full history and time travel, but harder reads and schema changes | Without a version check, two withdrawals overdrew an account to -50 | "How would you build an auditable ledger?" |
 | [19 Database Replication](19-database-replication/) | A primary streams its log to replicas; promote the freshest one on failure | Faster acknowledgements (async) risk losing confirmed writes; sync waits for the slowest replica | Async lost 3 confirmed writes; semi-sync 0, or 27 if its acking replica died too | "How do you scale reads and survive a primary failure?" |
 | [23 Stream Processing & Windowing](23-stream-windowing/) | Window by event time; a watermark decides when a window is done; allowed lateness publishes corrections | Waiting longer is more complete but later; lateness costs memory | 30 s wait: 96.7% complete first results; 15 min lateness: exact | "Design a real-time dashboard of events per minute." |
+| [33 Vector Clocks](33-vector-clocks/) | Track causality with `{node: count}` maps; overwrite happened-before, keep concurrent as siblings | Never silently drops concurrent writes like LWW, but clients must reconcile siblings | LWW dropped B's skewed write; vector clocks kept `{A:1}` and `{B:1}` and reconciled to `{A:2, B:1}` | "Why does Last-Write-Wins lose data, and how do vector clocks fix it?" |
 
 ## Coordinating many machines
 

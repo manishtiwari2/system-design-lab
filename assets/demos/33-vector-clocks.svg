@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 276" width="656" height="276" role="img" aria-label="Terminal running python demo.py">
+<style>text{font-family:ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace;font-size:13px;white-space:pre}.l{opacity:0}@media (prefers-reduced-motion:reduce){*{animation:none!important}.l{opacity:1}.t{display:none}}@keyframes type{0%{transform:translateX(0)}16.22%,100%{transform:translateX(126px)}}.t{animation:type 7.40s steps(16) infinite}@keyframes a0{0%,16.22%{opacity:0}16.89%,95.95%{opacity:1}100%{opacity:0}}.a0{animation:a0 7.40s linear infinite}@keyframes a1{0%,17.84%{opacity:0}18.51%,95.95%{opacity:1}100%{opacity:0}}.a1{animation:a1 7.40s linear infinite}@keyframes a2{0%,19.46%{opacity:0}20.14%,95.95%{opacity:1}100%{opacity:0}}.a2{animation:a2 7.40s linear infinite}@keyframes a3{0%,21.08%{opacity:0}21.76%,95.95%{opacity:1}100%{opacity:0}}.a3{animation:a3 7.40s linear infinite}@keyframes a4{0%,22.70%{opacity:0}23.38%,95.95%{opacity:1}100%{opacity:0}}.a4{animation:a4 7.40s linear infinite}@keyframes a5{0%,24.32%{opacity:0}25.00%,95.95%{opacity:1}100%{opacity:0}}.a5{animation:a5 7.40s linear infinite}@keyframes a6{0%,25.95%{opacity:0}26.62%,95.95%{opacity:1}100%{opacity:0}}.a6{animation:a6 7.40s linear infinite}@keyframes a7{0%,27.57%{opacity:0}28.24%,95.95%{opacity:1}100%{opacity:0}}.a7{animation:a7 7.40s linear infinite}@keyframes a8{0%,29.19%{opacity:0}29.86%,95.95%{opacity:1}100%{opacity:0}}.a8{animation:a8 7.40s linear infinite}@keyframes a9{0%,30.81%{opacity:0}31.49%,95.95%{opacity:1}100%{opacity:0}}.a9{animation:a9 7.40s linear infinite}</style>
+<rect width="656" height="276" rx="10" fill="#0B0D10" stroke="#2A313B" stroke-width="1.5"/>
+<path d="M0,10 a10,10 0 0 1 10,-10 h636 a10,10 0 0 1 10,10 v18 h-656 z" fill="#151A21"/>
+<circle cx="18" cy="14" r="5" fill="#FF5A4E"/><circle cx="36" cy="14" r="5" fill="#FFB224"/><circle cx="54" cy="14" r="5" fill="#3DD6B5"/>
+<text x="328.0" y="18" fill="#8B919B" text-anchor="middle" font-size="12">python demo.py</text>
+<text x="24" y="58" fill="#FFB224">$ python demo.py</text>
+<rect class="t" x="23" y="44" width="126px" height="20" fill="#0B0D10"/>
+<text class="l a0" x="24" y="76" fill="#ECE8E1">== Part 1: Physical Clock Drift vs. Causality ==</text>
+<text class="l a1" x="24" y="94" fill="#ECE8E1">LWW winner (by wall clock): cart=[book] (dropped B&#x27;s write)</text>
+<text class="l a2" x="24" y="112" fill="#ECE8E1">Vector clock siblings: [([&#x27;book&#x27;], &#x27;{A:1}&#x27;), ([&#x27;pen&#x27;], &#x27;{B:1}&#x27;)]</text>
+<text class="l a3" x="24" y="130" fill="#ECE8E1"></text>
+<text class="l a4" x="24" y="148" fill="#ECE8E1">== Part 2: Causal Overwrite ==</text>
+<text class="l a5" x="24" y="166" fill="#ECE8E1">After causal update A -&gt; B: [(&#x27;alice-v2&#x27;, &#x27;{A:1, B:1}&#x27;)]</text>
+<text class="l a6" x="24" y="184" fill="#ECE8E1"></text>
+<text class="l a7" x="24" y="202" fill="#ECE8E1">== Part 3: Concurrent Writes &amp; Sibling Reconciliation ==</text>
+<text class="l a8" x="24" y="220" fill="#ECE8E1">Concurrent siblings on A: [({&#x27;python&#x27;}, &#x27;{A:1}&#x27;), ({&#x27;distributed&#x27;}, &#x27;{B:1}&#x27;)]</text>
+<text class="l a9" x="24" y="238" fill="#ECE8E1">After reconcile on A: [([&#x27;distributed&#x27;, &#x27;python&#x27;], &#x27;{A:2, B:1}&#x27;)]</text>
+</svg>

@@ -58,6 +58,7 @@ After each mock interview, complete the [self-review checklist](interviews/READM
 - [ ] **Day 26: [18 Raft Consensus](18-raft-consensus/).** Log replication, and the voting rule that keeps a committed write from being lost. (It builds on chapter 10.)
 - [ ] **Day 27: [24 Distributed Tracing](24-distributed-tracing/).** Spans, the critical path, `traceparent`, and head sampling against tail sampling.
 - [ ] **Day 28: [31 Service Discovery](31-service-discovery/).** Heartbeat TTLs, client-side caching, and stale-cache fallback during a registry outage.
+- [ ] **Day 29: [33 Vector Clocks](33-vector-clocks/).** Causality vs. physical clock drift, concurrent siblings, and reconciliation.
 - [ ] **Day 28: two mock interviews.** Read the suggested section before each interview, then give yourself 45 minutes to answer the prompt.
   1. Review write skew in [28 Transactions and Isolation](28-transactions-and-isolation/README.md#how-it-works), then [design a payment system](interviews/05-payment-system.md).
   2. Compare B-trees and LSM trees in [27 Database Indexes](27-database-indexes/README.md#how-it-works), then [design a key-value store](interviews/04-key-value-store.md).
