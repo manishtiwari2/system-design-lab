@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="760" height="280" fill="#0B0D10"/>
+
+  <!-- Top row: Dual-write failure -->
+  <rect x="24" y="28" width="150" height="68" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+  <text x="99" y="56" text-anchor="middle" fill="#ECE8E1" font-size="14" font-weight="600">Order Service</text>
+  <text x="99" y="78" text-anchor="middle" fill="#FFB224" font-size="14">dual-write</text>
+
+  <rect x="220" y="28" width="150" height="68" rx="6" fill="#12151A" stroke="#3DD6B5" stroke-width="1.5"/>
+  <text x="295" y="56" text-anchor="middle" fill="#ECE8E1" font-size="14" font-weight="600">Orders DB</text>
+  <text x="295" y="78" text-anchor="middle" fill="#3DD6B5" font-size="14">PAID committed</text>
+
+  <rect x="430" y="28" width="150" height="68" rx="6" fill="#12151A" stroke="#FF5A4E" stroke-width="1.5"/>
+  <text x="505" y="56" text-anchor="middle" fill="#ECE8E1" font-size="14" font-weight="600">Broker</text>
+  <text x="505" y="78" text-anchor="middle" fill="#FF5A4E" font-size="14">never published</text>
+
+  <line x1="174" y1="62" x2="220" y2="62" stroke="#3DD6B5" stroke-width="2"/>
+  <line x1="370" y1="62" x2="430" y2="62" stroke="#FF5A4E" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="400" y="50" text-anchor="middle" fill="#FF5A4E" font-size="14">crash</text>
+
+  <text x="665" y="66" text-anchor="middle" fill="#FF5A4E" font-size="14">4.1% orphaned</text>
+
+  <!-- Bottom row: Transactional Outbox -->
+  <rect x="24" y="164" width="150" height="76" rx="6" fill="#12151A" stroke="#3DD6B5" stroke-width="1.5"/>
+  <text x="99" y="194" text-anchor="middle" fill="#ECE8E1" font-size="14" font-weight="600">1 ACID Commit</text>
+  <text x="99" y="216" text-anchor="middle" fill="#3DD6B5" font-size="14">orders + outbox</text>
+
+  <rect x="220" y="164" width="150" height="76" rx="6" fill="#12151A" stroke="#FFB224" stroke-width="1.5"/>
+  <text x="295" y="194" text-anchor="middle" fill="#ECE8E1" font-size="14" font-weight="600">Outbox Relay</text>
+  <text x="295" y="216" text-anchor="middle" fill="#FFB224" font-size="14">poll + mark sent</text>
+
+  <rect x="416" y="164" width="144" height="76" rx="6" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+  <text x="488" y="194" text-anchor="middle" fill="#ECE8E1" font-size="14" font-weight="600">Message Broker</text>
+  <text x="488" y="216" text-anchor="middle" fill="#8B919B" font-size="14">at-least-once</text>
+
+  <rect x="604" y="164" width="132" height="76" rx="6" fill="#12151A" stroke="#3DD6B5" stroke-width="1.5"/>
+  <text x="670" y="194" text-anchor="middle" fill="#ECE8E1" font-size="14" font-weight="600">Shipping</text>
+  <text x="670" y="216" text-anchor="middle" fill="#3DD6B5" font-size="14">dedup event_id</text>
+
+  <line x1="174" y1="202" x2="220" y2="202" stroke="#3DD6B5" stroke-width="2"/>
+  <line x1="370" y1="202" x2="416" y2="202" stroke="#FFB224" stroke-width="2"/>
+  <line x1="560" y1="202" x2="604" y2="202" stroke="#3DD6B5" stroke-width="2"/>
+</svg>
