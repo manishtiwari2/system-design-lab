@@ -4,27 +4,27 @@
 <g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
 <text x="40" y="42" font-size="20" font-weight="700" fill="#ECE8E1">The events are the data; state is computed from them</text>
 <rect x="40" y="70" width="128" height="58" rx="7" fill="#12151A" stroke="#FFB224" stroke-width="1.8"/>
-<text x="50" y="90" font-size="12" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace">v1</text>
+<text x="50" y="90" font-size="14" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace">v1</text>
 <text x="104" y="112" font-size="14" fill="#ECE8E1" text-anchor="middle">Opened </text>
 <rect x="176" y="70" width="128" height="58" rx="7" fill="#12151A" stroke="#FFB224" stroke-width="1.8"/>
-<text x="186" y="90" font-size="12" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace">v2</text>
+<text x="186" y="90" font-size="14" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace">v2</text>
 <text x="240" y="112" font-size="14" fill="#ECE8E1" text-anchor="middle">Deposited 100</text>
 <rect x="312" y="70" width="128" height="58" rx="7" fill="#12151A" stroke="#FFB224" stroke-width="1.8"/>
-<text x="322" y="90" font-size="12" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace">v3</text>
+<text x="322" y="90" font-size="14" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace">v3</text>
 <text x="376" y="112" font-size="14" fill="#ECE8E1" text-anchor="middle">Withdrew 30</text>
 <rect x="448" y="70" width="128" height="58" rx="7" fill="#12151A" stroke="#FFB224" stroke-width="1.8"/>
-<text x="458" y="90" font-size="12" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace">v4</text>
+<text x="458" y="90" font-size="14" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace">v4</text>
 <text x="512" y="112" font-size="14" fill="#ECE8E1" text-anchor="middle">Deposited 50</text>
 <rect x="584" y="70" width="128" height="58" rx="7" fill="#12151A" stroke="#FFB224" stroke-width="1.8"/>
-<text x="594" y="90" font-size="12" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace">v5</text>
+<text x="594" y="90" font-size="14" fill="#8B919B" font-family="ui-monospace, Menlo, Consolas, monospace">v5</text>
 <text x="648" y="112" font-size="14" fill="#ECE8E1" text-anchor="middle">Withdrew 50</text>
 <rect x="720" y="70" width="128" height="58" rx="7" fill="none" stroke="#8B919B" stroke-width="1.5" stroke-dasharray="5 5"/>
-<text x="784" y="104" font-size="13" fill="#8B919B" text-anchor="middle">append only</text>
+<text x="784" y="104" font-size="14" fill="#8B919B" text-anchor="middle">append only</text>
 <path d="M40,150 L716,150" stroke="#3DD6B5" stroke-width="2.2" marker-end="url(#tm)"/>
 <text x="730" y="155" font-size="15" fill="#3DD6B5">balance 70</text>
 <path d="M40,176 L580,176" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
 <text x="594" y="181" font-size="15" fill="#FFB224">balance 120 (as of v4)</text>
-<text x="40" y="204" font-size="13" fill="#8B919B">replay all events: the current state. Stop early: the state at any past moment.</text>
+<text x="40" y="204" font-size="14" fill="#8B919B">replay all events: the current state. Stop early: the state at any past moment.</text>
 <line x1="40" y1="226" x2="860" y2="226" stroke="#262B33" stroke-width="1.5"/>
 <text x="40" y="254" font-size="15" font-weight="700" fill="#ECE8E1">Two servers decide on the same version</text>
 <rect x="40" y="270" width="110" height="36" rx="7" fill="#12151A" stroke="#ECE8E1" stroke-width="1.6"/>
@@ -35,5 +35,5 @@
 <text x="95" y="343" font-size="14" fill="#ECE8E1" text-anchor="middle">server B</text>
 <line x1="152" y1="338" x2="196" y2="338" stroke="#FF5A4E" stroke-width="2.2" marker-end="url(#cm)"/>
 <text x="206" y="343" font-size="14" fill="#FF5A4E">append Withdrew 60, expecting v5 -> refused: stream is at v6</text>
-<text x="40" y="384" font-size="13" fill="#8B919B">B re-reads (balance 10) and refuses the withdrawal. Without the check, both succeed: balance -50.</text>
+<text x="40" y="384" font-size="14" fill="#8B919B">B re-reads (balance 10) and refuses the withdrawal. Without the check, both succeed: balance -50.</text>
 </g></svg>
