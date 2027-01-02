@@ -160,6 +160,7 @@ Build these yourself in the chapter's code, then run `python challenges.py`. Its
 
 ## Go further
 
+- Elastic, [Elasticsearch overview](https://www.elastic.co/docs/reference/elasticsearch): Elasticsearch is built on Apache Lucene.
 - Elasticsearch, [Similarity module](https://www.elastic.co/guide/en/elasticsearch/reference/current/index-modules-similarity.html): BM25 and its `k1` and `b` parameters.
 - Apache Lucene, [BM25Similarity](https://lucene.apache.org/core/9_0_0/core/org/apache/lucene/search/similarities/BM25Similarity.html) (9.0 javadoc).
 - Chapter [12 · Database Sharding](../12-database-sharding/): the same choices when one index is too big for one machine.
