@@ -121,10 +121,10 @@ Change one line in [demo.py](demo.py), write down what you expect, then run it. 
 
 ## How it's done in production
 
-- **Redis** can act as a cache with a memory limit and an eviction policy, chosen with `maxmemory-policy`. Policies include `allkeys-lru`, `volatile-lru` (only keys with an expiry), `allkeys-lfu`, `volatile-ttl` and `noeviction`. Redis's LRU is an approximation: instead of keeping a full recency list, it samples a few keys at random and evicts the one idle longest. The docs show `maxmemory-samples 5` and say raising it to 10 is more accurate but costs more CPU.
-- **memcached** used a plain doubly linked LRU up to version 1.4. Since 1.5.0 it splits the LRU into segments: HOT, a probation area for new items; WARM, which its author describes as "a buffer for scanning workloads"; and COLD, the least active items, which are evicted first.
+- **Redis** can act as a cache with a memory limit and an eviction policy, chosen with `maxmemory-policy`. Policies include `allkeys-lru`, `volatile-lru` (only keys with an expiry), `allkeys-lfu`, `volatile-ttl` and `noeviction`. With either LRU policy, Redis samples eligible keys at random. Since Redis 3.0 it keeps promising candidates across samples and evicts the key in that pool that has been idle longest. In Redis Open Source, raising `maxmemory-samples` from 5 to 10 can bring eviction closer to exact LRU at the cost of more CPU time.
+- **memcached** made segmented LRU the default in 1.5.0. Earlier versions offered it through the `-o modern` option. New items normally enter HOT. At the tail of HOT, items that have been accessed twice move to WARM, while the rest move to COLD. This keeps a one-time scan from filling WARM. When memory is full, memcached evicts from the tail of COLD. An optional TEMP segment holds items with very short times to live.
 - **Python's `functools.lru_cache`** (pure-Python version in CPython) uses a dict plus a circular doubly linked list, the same design as this chapter. It holds a lock around updates; the source comment says "linkedlist updates aren't threadsafe".
-- **HTTP caches** (browsers, CDNs) use time-based freshness. A `Cache-Control: max-age=N` response header says the response becomes stale once it's older than N seconds (RFC 9111).
+- **HTTP caches** (browsers, CDNs) use time-based freshness. When a `Cache-Control: max-age=60` response header sets the freshness lifetime, the response is fresh while its age is under 60 seconds. At exactly 60 seconds it is stale.
 
 ## Interview angle
 
@@ -156,6 +156,6 @@ Build these yourself in the chapter's code, then run `python challenges.py`. Its
 ## Go further
 
 - Redis, [Key eviction](https://redis.io/docs/latest/develop/reference/eviction/): eviction policies and the sampled LRU approximation.
-- memcached, [Replacing the cache replacement algorithm in memcached](https://memcached.org/blog/modern-lru/) (2018): segmented HOT / WARM / COLD LRU.
+- memcached, [Replacing the cache replacement algorithm in memcached](https://memcached.org/blog/modern-lru/) (2018): the switch to segmented LRU, how items move between queues, and the optional TEMP queue.
 - CPython, [Lib/functools.py](https://github.com/python/cpython/blob/main/Lib/functools.py): `lru_cache` with a dict and a circular doubly linked list.
-- [RFC 9111 §5.2.2.1](https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.1): the `max-age` response directive.
+- RFC 9111, [§5.2.2.1](https://www.rfc-editor.org/rfc/rfc9111#section-5.2.2.1) defines the `max-age` response directive. [§4.2](https://www.rfc-editor.org/rfc/rfc9111#section-4.2) gives the freshness calculation.
